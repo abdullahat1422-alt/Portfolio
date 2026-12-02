@@ -2,7 +2,7 @@ import Effects from "./Effects";
 import Layers from "./Layers";
 import Chrome from "./Chrome";
 import Gallery from "./Gallery";
-import {
+import { partners,
   type Lang,
   person,
   contact,
@@ -249,6 +249,24 @@ export default function Site({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Organisations worked with: logos in a calm row, like a corporate client strip */}
+        <section aria-label={t(ui.partnersTitle)} className="border-b border-line bg-paper">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+            <p className="text-center text-[12px] font-medium uppercase tracking-[0.18em] text-ink-soft">{t(ui.partnersTitle)}</p>
+            <ul className="mt-8 grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+              {partners.map((o, k) => (
+                <li key={k} className={`partner flex h-20 flex-col items-center justify-center px-2 text-center ${k === partners.length - 1 && partners.length % 2 ? "col-span-2 sm:col-span-1" : ""}`} title={t(o.name)}>
+                  {o.logo ? (
+                    <img src={o.logo} alt={t(o.name)} width={o.w} height={o.h} loading="lazy" className="max-h-14 w-auto max-w-[180px] object-contain" />
+                  ) : (
+                    <span className="text-[14px] font-semibold leading-snug text-ink/70">{t(o.name)}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <div className="graticule">

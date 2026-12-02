@@ -724,6 +724,16 @@ export const certifications: { name: T; issuer: string }[] = [
 
 export const photoCredits = "Cover: dragon's blood trees, Socotra, by Andrew Svk (Unsplash). Field and plants: Abdullah Alsumairi. Landscapes: Unsplash (Rikaz Basyouni, Mustafa Ahmed, Satishaa Javali, Glenov Brankovic, M K, Ayman Mokhtar)";
 
+// Organisations Abdullah has worked with (employment, collaboration, volunteering or contribution).
+// logo: null shows the name as a clean wordmark until the official logo file is added.
+export const partners: { name: T; logo: string | null; w?: number; h?: number }[] = [
+  { name: { ar: "المركز الوطني لتنمية الحياة الفطرية", en: "National Center for Wildlife" }, logo: null },
+  { name: { ar: "المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", en: "National Center for Vegetation Cover" }, logo: "/logos/ncvc.svg", w: 184, h: 45 },
+  { name: { ar: "جامعة الملك سعود", en: "King Saud University" }, logo: "/logos/ksu.webp", w: 600, h: 231 },
+  { name: { ar: "جامعة الباحة", en: "Al-Baha University" }, logo: null },
+  { name: { ar: "البحر الأحمر الدولية", en: "Red Sea Global" }, logo: "/logos/rsg.svg", w: 300, h: 113 },
+];
+
 export const ui = {
   nav: { maps: { ar: "الأعمال", en: "Work" }, services: { ar: "مجالات التعاون", en: "Collaboration" }, about: { ar: "عني", en: "About" }, contact: { ar: "تواصل", en: "Contact" } },
   langSwitch: { ar: "English", en: "العربية" },
@@ -766,6 +776,7 @@ export const ui = {
   mapsWord: { ar: "خرائط", en: "maps" },
   details: { ar: "تفاصيل المشروع", en: "Project details" },
   related: { ar: "مشروع مرتبط", en: "Related project" },
+  partnersTitle: { ar: "جهات عملت وتعاونت معها", en: "Organisations I have worked with" },
   statProjects: { ar: "مشاريع", en: "Projects" },
   statCerts: { ar: "شهادة ودورة", en: "Certificates" },
   cats: {

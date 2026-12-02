@@ -395,7 +395,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
 .hero-shade { background: linear-gradient(180deg, rgba(10, 16, 12, .55) 0%, rgba(10, 16, 12, .15) 35%, rgba(10, 16, 12, .25) 60%, rgba(10, 16, 12, .72) 100%); }
 .hero-progress { position: absolute; top: 0; inset-inline-start: 0; height: 3px; width: 12%; background: #2e7d32; }
 
-/* partner logos: quiet greyscale, full colour on hover */
-.partner img { filter: grayscale(1) contrast(.95); opacity: .7; transition: filter 300ms ease, opacity 300ms ease; }
-.partner:hover img { filter: none; opacity: 1; }
-@media (hover: none) { .partner img { filter: none; opacity: .95; } }
+/* partner logos: full colour, gentle lift on hover */
+.partner img { transition: transform 300ms ease; }
+.partner:hover img { transform: scale(1.05); }

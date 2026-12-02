@@ -725,12 +725,11 @@ export const certifications: { name: T; issuer: string }[] = [
 export const photoCredits = "Cover: dragon's blood trees, Socotra, by Andrew Svk (Unsplash). Field and plants: Abdullah Alsumairi. Landscapes: Unsplash (Rikaz Basyouni, Mustafa Ahmed, Satishaa Javali, Glenov Brankovic, M K, Ayman Mokhtar)";
 
 // Organisations Abdullah has worked with (employment, collaboration, volunteering or contribution).
-// logo: null shows the name as a clean wordmark until the official logo file is added.
 export const partners: { name: T; logo: string | null; w?: number; h?: number }[] = [
-  { name: { ar: "المركز الوطني لتنمية الحياة الفطرية", en: "National Center for Wildlife" }, logo: null },
+  { name: { ar: "المركز الوطني لتنمية الحياة الفطرية", en: "National Center for Wildlife" }, logo: "/logos/ncw.webp", w: 551, h: 183 },
   { name: { ar: "المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", en: "National Center for Vegetation Cover" }, logo: "/logos/ncvc.svg", w: 184, h: 45 },
   { name: { ar: "جامعة الملك سعود", en: "King Saud University" }, logo: "/logos/ksu.webp", w: 600, h: 231 },
-  { name: { ar: "جامعة الباحة", en: "Al-Baha University" }, logo: null },
+  { name: { ar: "جامعة الباحة", en: "Al-Baha University" }, logo: "/logos/albaha.webp", w: 221, h: 300 },
   { name: { ar: "البحر الأحمر الدولية", en: "Red Sea Global" }, logo: "/logos/rsg.svg", w: 300, h: 113 },
 ];
 

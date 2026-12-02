@@ -77,7 +77,7 @@ export default function Chrome({
 
   return (
     <>
-      <a href="#about" className="sr-only z-[60] rounded-full bg-copper px-4 py-2 font-semibold text-[#14110a] focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
+      <a href="#about" className="sr-only z-[60] rounded-full bg-copper px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
         {labels.skip}
       </a>
 
@@ -133,7 +133,7 @@ export default function Chrome({
 
         {/* Phone menu: atlas index */}
         {open && (
-          <nav id="phone-menu" aria-label={labels.sections} className="menu-in mx-auto mt-2 max-w-6xl rounded-[1.75rem] bg-[#172019]/[.97] p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] ring-1 ring-line backdrop-blur-xl md:hidden">
+          <nav id="phone-menu" aria-label={labels.sections} className="menu-in mx-auto mt-2 max-w-6xl rounded-[1.75rem] bg-white/[.97] p-2 shadow-[0_30px_60px_-20px_rgba(20,30,25,.25)] ring-1 ring-line backdrop-blur-xl md:hidden">
             <ul>
               {items.map((i) => (
                 <li key={i.id}>
@@ -177,7 +177,7 @@ export default function Chrome({
       <a
         href="#top"
         aria-label={labels.top}
-        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] end-4 z-30 grid size-11 bg-[#172019]/90 ring-1 ring-line shadow-[0_12px_30px_-10px_rgba(0,0,0,.8)] backdrop-blur place-items-center rounded-full text-ink no-underline transition-all duration-300 lg:bottom-6 lg:end-6 ${past ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] end-4 z-30 grid size-11 bg-white/90 ring-1 ring-line shadow-[0_12px_30px_-10px_rgba(20,30,25,.25)] backdrop-blur place-items-center rounded-full text-ink no-underline transition-all duration-300 lg:bottom-6 lg:end-6 ${past ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
         tabIndex={past ? 0 : -1}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

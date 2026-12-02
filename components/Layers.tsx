@@ -70,7 +70,7 @@ export default function Layers({
       />
       <div className="mt-6 px-1">
         <div className="flex flex-wrap items-center gap-2">
-          {k === 0 && <span className="rounded-full bg-copper px-3 py-0.5 text-[13px] font-bold text-[#14110a]">{featured}</span>}
+          {k === 0 && <span className="rounded-full bg-copper px-3 py-0.5 text-[13px] font-bold text-white">{featured}</span>}
           <span className={`rounded-full px-3 py-0.5 text-[13px] font-medium ${p.statusTone}`}>{p.status}</span>
           {p.highlight && <span className="rounded-full bg-paper px-3 py-0.5 text-[13px] font-medium text-ink ring-1 ring-line">{p.highlight}</span>}
         </div>
@@ -221,7 +221,7 @@ function Details({ d, big, label, creditsLabel }: { d: NonNullable<LayerItem["de
       </ul>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {d.download && (
-          <a href={d.download.href} download className="btn-copper inline-flex items-center gap-2 rounded-full bg-copper px-5 py-2.5 text-[15px] font-bold text-[#14110a] no-underline transition-transform hover:-translate-y-0.5">
+          <a href={d.download.href} download className="btn-copper inline-flex items-center gap-2 rounded-full bg-copper px-5 py-2.5 text-[15px] font-bold text-white no-underline transition-transform hover:-translate-y-0.5">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
             {d.download.label}
             <span className="font-medium opacity-70" dir="ltr">{d.download.size}</span>

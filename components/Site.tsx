@@ -139,15 +139,12 @@ export default function Site({ lang }: { lang: Lang }) {
   // Numbered, bilingual section heading: like a page of a printed atlas
   const Head = ({ n, o, dark }: { n: string; o: { ar: string; en: string }; dark?: boolean }) => (
     <div className="reveal">
-      <p className={`flex items-center gap-4 text-[12px] font-semibold tracking-[0.22em] ${dark ? "text-sand" : "text-copper"}`}>
-        <span className="font-[family-name:Anton] text-[1.35rem] tracking-normal">{n}</span>
-        <span aria-hidden className={`h-px flex-1 ${dark ? "bg-on-night/20" : "bg-ink/15"}`} />
-        <span dir="ltr" className={dark ? "text-on-night/50" : "text-ink-soft/70"}>ALSUMAIRI · PORTFOLIO</span>
+      <p className={`text-[13px] font-medium tracking-[0.18em] ${dark ? "text-white/60" : "text-copper"}`}>
+        <span className="tabular-nums">{n}</span>
+        <span aria-hidden className="mx-3 inline-block h-px w-8 translate-y-[-4px] bg-current opacity-50" />
+        <span lang={other} dir={other === "ar" ? "rtl" : "ltr"} className="uppercase">{o[other]}</span>
       </p>
-      <h2 className={`mt-5 text-[2.35rem] font-extrabold leading-[1.15] sm:text-6xl ${dark ? "text-on-night" : "h-depth"}`}>{o[lang]}</h2>
-      <p lang={other} dir={other === "ar" ? "rtl" : "ltr"} style={{ textAlign: lang === "ar" ? "right" : "left" }} className={`mt-2 text-[15px] font-semibold sm:text-lg ${dark ? "text-sand" : "text-copper"}`}>
-        {o[other]}
-      </p>
+      <h2 className={`mt-4 text-[2.1rem] font-semibold leading-[1.2] sm:text-5xl ${dark ? "text-white" : "text-ink"}`}>{o[lang]}</h2>
     </div>
   );
 
@@ -181,6 +178,7 @@ export default function Site({ lang }: { lang: Lang }) {
       : undefined,
   }));
 
+  const btnLight = "flex items-center gap-3 rounded-xl bg-paper px-5 py-4 font-semibold text-ink no-underline ring-1 ring-line transition-colors hover:ring-copper/50";
   const btnGhostDark = "glass-dark flex items-center gap-3 rounded-2xl px-5 py-4 font-semibold no-underline transition-all hover:-translate-y-0.5 hover:bg-white/15";
 
   return (
@@ -204,8 +202,8 @@ export default function Site({ lang }: { lang: Lang }) {
       />
 
       <main id="main">
-        {/* 01 Cover (dark): portrait over the giant word, contour rings behind */}
-        <section id="top" className="cover-bg relative isolate overflow-hidden text-on-night">
+        {/* 01 Hero: one full-bleed photo, one line, like a corporate landing page */}
+        <section id="top" className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#0b100c] text-white lg:min-h-[92svh]">
           <img
             src="/img/socotra-hillside-2400.webp"
             srcSet="/img/socotra-hillside-1200.webp 1200w, /img/socotra-hillside-2400.webp 2400w"
@@ -214,101 +212,43 @@ export default function Site({ lang }: { lang: Lang }) {
             width={2400}
             height={1600}
             fetchPriority="high"
-            className="cover-photo absolute inset-0 -z-20 h-full w-full object-cover"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_60%]"
           />
-          <div aria-hidden className="cover-shade absolute inset-0 -z-20" />
-          <div aria-hidden className="graticule-dark absolute inset-0 -z-10" />
-          <div aria-hidden className="cover-vignette pointer-events-none absolute inset-0 -z-10" />
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            {/* Phone */}
-            <div className="flex flex-col pb-10 pt-24 lg:hidden">
-              <p className={`word-up depth-word pt-[0.12em] text-center leading-[1] atlas-en text-[22.5vw]`} aria-hidden>
-                {t(ui.atlas)}
-              </p>
-              <div className="relative mx-auto -mt-[7vw] w-[92%] max-w-[460px]">
-                <Rings className="absolute left-1/2 top-[40%] -z-0 w-[175%] max-w-none -translate-x-1/2 -translate-y-1/2" />
-                <div aria-hidden className="portrait-glow absolute left-1/2 top-[40%] size-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-                <img src="/img/portrait-760.webp" alt={t(person.name)} width={760} height={760} fetchPriority="high" className="rise depth-portrait relative w-full" />
-              </div>
-              <div className="relative -mt-14 text-center">
-                <p className="fade-in inline-flex items-center gap-2 rounded-full bg-leaf/25 px-3.5 py-1 text-[13px] font-semibold text-[#bfe3a6] ring-1 ring-[#bfe3a6]/25">
-                  <span aria-hidden className="pulse-dot size-1.5 rounded-full bg-[#9fe08a] text-[#9fe08a]" />
-                  {t(ui.available)}
-                </p>
-                <h1 className="fade-in mt-3 text-[2.4rem] font-extrabold leading-[1.2]">{t(person.name)}</h1>
-                <p className="fade-in mt-2 text-[15.5px] font-semibold text-sand">{t(person.title)}</p>
-                <p className="fade-in mt-2 text-[13px] text-on-night/70">{person.tags.map((g) => t(g)).join("  ·  ")}</p>
-                <div className="fade-in mt-7 flex gap-3">
-                  <a href="#contact" className="btn-copper flex-1 rounded-full bg-copper py-3 text-center font-bold text-[#14110a] no-underline">
-                    {t(ui.requestConsult)}
-                  </a>
-                  <a href="#maps" className="flex-1 rounded-full bg-white/8 py-3 text-center font-semibold text-on-night no-underline ring-1 ring-white/30">
-                    {t(ui.viewMaps)}
-                  </a>
-                </div>
-                <p className="fade-in mt-6 flex items-center justify-center gap-3 text-[13px] text-on-night/65">
-                  <span><b className="font-[family-name:var(--font-display)] text-lg text-sand">+50</b> {t(ui.mapsBadge)}</span>
-                  <span aria-hidden className="size-1 rounded-full bg-on-night/40" />
-                  <span>{t(ui.paperBadge)} · BMC</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Desktop */}
-            <div className="relative hidden h-[100svh] min-h-[720px] max-h-[1000px] lg:block">
-              <div aria-hidden className="par-word pointer-events-none absolute inset-x-0 top-[5%]">
-                <p className="word-up depth-word select-none pt-[0.18em] text-center leading-[1] atlas-en text-[min(18vw,16rem,26svh)]">{t(ui.atlas)}</p>
-              </div>
-              <div className="absolute inset-0 grid grid-cols-[1fr_min(42vw,66svh,660px)_1fr] items-end gap-6">
-                <div className="relative z-10 pb-14 [text-shadow:0_2px_18px_rgba(20,26,18,.7)]">
-                  <p className="fade-in inline-flex items-center gap-2.5 rounded-full bg-leaf/25 px-4 py-1.5 text-[14px] font-semibold text-[#bfe3a6] ring-1 ring-[#bfe3a6]/25">
-                    <span aria-hidden className="pulse-dot size-2 rounded-full bg-[#9fe08a] text-[#9fe08a]" />
-                    {t(ui.available)}
-                  </p>
-                  <h1 className="fade-in mt-5 text-[2.6rem] font-extrabold leading-[1.15] xl:text-[3.3rem]">{t(person.name)}</h1>
-                  <p className="fade-in mt-3 text-[17px] font-semibold leading-snug text-sand">{t(person.title)}</p>
-                  <ul className="fade-in mt-4 flex flex-wrap gap-1.5">
-                    {person.tags.map((g, k) => (
-                      <li key={k} className="rounded-full bg-white/8 px-3 py-1 text-[13px] font-medium text-on-night/85 ring-1 ring-white/15">{t(g)}</li>
-                    ))}
-                  </ul>
-                  <div className="fade-in mt-8 flex flex-wrap gap-3">
-                    <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 font-bold text-[#14110a] no-underline btn-copper transition-all hover:-translate-y-0.5 hover:bg-copper-strong">
-                      {t(ui.requestConsult)}
-                      <span aria-hidden className="transition-transform group-hover:-translate-x-1 ltr:group-hover:translate-x-1">{lang === "ar" ? "←" : "→"}</span>
-                    </a>
-                    <a href="#maps" className="rounded-full bg-white/8 px-6 py-3.5 font-semibold text-on-night no-underline ring-1 ring-white/30 transition-colors hover:bg-white/15">
-                      {t(ui.viewMaps)}
-                    </a>
-                  </div>
-                </div>
-                <div className="relative">
-                  <div aria-hidden className="par-rings absolute inset-0">
-                    <Rings className="absolute left-1/2 top-[42%] w-[140%] max-w-none opacity-80 -translate-x-1/2 -translate-y-1/2" />
-                  </div>
-                  <div aria-hidden className="portrait-glow absolute left-1/2 top-[38%] size-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-                  <div className="par-portrait relative">
-                    <img src="/img/portrait.webp" alt={t(person.name)} width={1254} height={1254} fetchPriority="high" className="rise depth-portrait relative w-full" />
-                  </div>
-                </div>
-                <div className="flex flex-col items-end gap-4 pb-24 rtl:items-start">
-                  <div className="fade-in float-a glass-dark rounded-2xl px-5 py-4">
-                    <p className="font-[family-name:var(--font-display)] text-4xl font-extrabold text-sand" data-count="50" data-prefix="+">+50</p>
-                    <p className="text-[13px] font-medium text-on-night/75">{t(ui.mapsBadge)}</p>
-                  </div>
-                  <div className="fade-in float-b glass-dark rounded-2xl px-5 py-4">
-                    <p className="text-[12px] font-semibold text-sand">{t(ui.paperBadge)}</p>
-                    <p className="text-[14px] font-medium" dir="ltr">BMC Ecology &amp; Evolution</p>
-                  </div>
-                </div>
-              </div>
-              <p className="absolute inset-x-0 bottom-3 flex items-center gap-4 text-[12px] font-semibold tracking-[0.22em] text-on-night/45">
-                <span className="font-[family-name:Anton] text-[1.2rem] tracking-normal text-sand">01</span>
-                <span aria-hidden className="h-px flex-1 bg-on-night/15" />
-                <span dir="ltr">ALSUMAIRI · PORTFOLIO</span>
-              </p>
+          <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
+          <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-32 sm:px-6 lg:pb-24">
+            <p className="fade-in inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-[13px] font-medium ring-1 ring-white/25 backdrop-blur">
+              <span aria-hidden className="pulse-dot size-1.5 rounded-full bg-[#8ee07a] text-[#8ee07a]" />
+              {t(ui.available)}
+            </p>
+            <h1 className="fade-in mt-5 max-w-4xl text-[2.6rem] font-semibold leading-[1.15] sm:text-6xl lg:text-7xl">{t(person.name)}</h1>
+            <p className="fade-in mt-4 max-w-3xl text-[19px] font-light leading-snug text-white/90 sm:text-3xl">{t(person.title)}</p>
+            <p className="fade-in mt-3 text-[14px] text-white/70 sm:text-[15px]">{person.tags.map((g) => t(g)).join("  |  ")}</p>
+            <div className="fade-in mt-9 flex flex-wrap gap-3">
+              <a href="#contact" className="btn-copper inline-flex items-center gap-2 rounded-full bg-copper px-7 py-3.5 font-semibold text-white no-underline transition-colors hover:bg-copper-strong">
+                {t(ui.requestConsult)}
+                <span aria-hidden>{lang === "ar" ? "←" : "→"}</span>
+              </a>
+              <a href="#maps" className="rounded-full bg-white px-7 py-3.5 font-semibold text-ink no-underline transition-colors hover:bg-white/90">
+                {t(ui.viewMaps)}
+              </a>
             </div>
           </div>
+        </section>
+
+        {/* Key numbers, counted from the content itself */}
+        <section aria-label={lang === "ar" ? "أرقام" : "Key numbers"} className="border-b border-line bg-paper">
+          <ul className="mx-auto grid max-w-5xl grid-cols-3 divide-x divide-line px-2 py-10 rtl:divide-x-reverse sm:py-14">
+            {[
+              { n: mapGallery.length, pre: "+", l: t(ui.mapsBadge) },
+              { n: projects.length, pre: "", l: t(ui.statProjects) },
+              { n: certifications.length, pre: "", l: t(ui.statCerts) },
+            ].map((x, k) => (
+              <li key={k} className="px-2 text-center">
+                <p className="text-[2rem] font-light leading-none tabular-nums text-ink sm:text-5xl" data-count={x.n} data-prefix={x.pre}>{x.pre}{x.n}</p>
+                <p className="mt-3 text-[11.5px] font-medium uppercase tracking-[0.12em] text-ink-soft sm:text-[13px]">{x.l}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="graticule">
@@ -567,52 +507,40 @@ export default function Site({ lang }: { lang: Lang }) {
           </section>
         </div>
 
-        {/* 07 Thank you (dark): closing page with every way to reach him */}
-        <section id="contact" className="relative isolate overflow-hidden bg-[#0f1510] text-on-night">
-          <img src="/img/socotra-forest-1800.webp" alt="" width={1800} height={1200} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-55" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0f1510]/85 via-[#0f1510]/50 to-[#0f1510]" />
-          <div aria-hidden className="graticule-dark absolute inset-0 -z-10" />
-          <Rings className="pointer-events-none absolute -end-[30%] top-[10%] -z-10 w-[110%] max-w-[1100px] opacity-50 lg:-end-[12%] lg:w-[70%]" />
-          <div className="mx-auto max-w-6xl px-5 pb-28 pt-10 sm:px-6 lg:pb-14 lg:pt-16">
-            <p className="reveal flex items-center gap-4 text-[12px] font-semibold tracking-[0.22em] text-on-night/45">
-              <span className="font-[family-name:Anton] text-[1.35rem] tracking-normal text-sand">07</span>
-              <span aria-hidden className="h-px flex-1 bg-on-night/15" />
-              <span dir="ltr">ALSUMAIRI · PORTFOLIO</span>
-            </p>
-            <h2 className={`reveal depth-word mt-8 leading-[0.95] ${lang === "ar" ? "atlas-ar text-[26vw] sm:text-[11rem]" : "atlas-en text-[24vw] sm:text-[11rem]"}`}>{t(ui.thanks)}</h2>
-            <p lang={other} className="reveal mt-3 text-lg font-semibold text-sand">{ui.thanks[other]}</p>
-            <p className="reveal mt-6 max-w-xl text-lg text-on-night/85">{t(ui.contactLine)}</p>
+        {/* 07 Contact */}
+        <section id="contact" className="border-t border-line bg-surface">
+          <div className="mx-auto max-w-6xl px-5 pb-28 pt-16 sm:px-6 lg:pb-16 lg:pt-24">
+            <Head n="07" o={ui.contactTitle} />
+            <p className="reveal mt-5 max-w-xl text-lg text-ink-soft">{t(ui.contactLine)}</p>
             <div className="reveal mt-10 grid gap-3 sm:grid-cols-2 lg:max-w-3xl">
-              <a href={contact.whatsapp} target="_blank" rel="noopener" className="btn-cream flex items-center gap-3 rounded-2xl bg-[#fbf7ec] px-5 py-4 font-semibold text-[#1f281d] no-underline transition-all hover:-translate-y-0.5 hover:bg-white">
-                <span className="text-leaf"><Icon name="wa" size={22} /></span>
+              <a href={contact.whatsapp} target="_blank" rel="noopener" className="btn-copper flex items-center gap-3 rounded-xl bg-copper px-5 py-4 font-semibold text-white no-underline transition-colors hover:bg-copper-strong">
+                <Icon name="wa" size={22} />
                 {t(ui.whatsapp)}
-                <span dir="ltr" className="ms-auto text-sm font-normal text-[#5d6555]">{contact.phoneDisplay}</span>
+                <span dir="ltr" className="ms-auto text-sm font-normal text-white/80">{contact.phoneDisplay}</span>
               </a>
-              <a href={`mailto:${contact.email}`} className={btnGhostDark}>
+              <a href={`mailto:${contact.email}`} className={btnLight}>
                 <Icon name="mail" size={22} />
                 <span dir="ltr" className="truncate text-[15px]">{contact.email}</span>
               </a>
-              <a href={contact.vcard} download className={btnGhostDark}>
+              <a href={contact.vcard} download className={btnLight}>
                 <Icon name="card" size={22} />
                 {t(ui.saveContact)}
               </a>
               <div className="flex gap-3">
-                <a href={contact.cv} target="_blank" rel="noopener" className={`${btnGhostDark} flex-1`}>
+                <a href={contact.cv} target="_blank" rel="noopener" className={`${btnLight} flex-1`}>
                   <Icon name="doc" size={22} />
                   {t(ui.downloadCv)}
                 </a>
-                <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="glass-dark grid place-items-center rounded-2xl px-5 transition-all hover:-translate-y-0.5 hover:bg-white/15">
+                <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="grid place-items-center rounded-xl bg-paper px-5 text-ink ring-1 ring-line transition-colors hover:ring-copper/50">
                   <Icon name="in" size={22} />
                 </a>
               </div>
             </div>
 
-            <footer className="mt-20 flex flex-col items-center gap-4 border-t border-on-night/15 pt-8 text-center sm:flex-row sm:text-start">
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#f3ecdc] p-2">
-                <img src="/img/logo-mark.webp" alt="ALSUMAIRI" width={240} height={214} loading="lazy" className="h-auto w-full" />
-              </span>
-              <p className="text-sm text-on-night/75">{t(person.name)}{sep}{t(ui.footer)}</p>
-              <p className="text-[11px] text-on-night/45 sm:ms-auto" dir="ltr">Photos: {photoCredits}</p>
+            <footer className="mt-20 flex flex-col items-center gap-4 border-t border-line pt-8 text-center sm:flex-row sm:text-start">
+              <img src="/img/logo-mark.webp" alt="ALSUMAIRI" width={240} height={214} loading="lazy" className="h-12 w-auto" />
+              <p className="text-sm text-ink-soft">{t(person.name)}{sep}{t(ui.footer)}</p>
+              <p className="text-[11px] text-ink-soft/70 sm:ms-auto" dir="ltr">Photos: {photoCredits}</p>
             </footer>
           </div>
         </section>

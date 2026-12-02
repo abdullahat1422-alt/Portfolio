@@ -2,23 +2,23 @@
 
 /* Palette taken from the ALSUMAIRI logo: cream paper, olive tree, sand line, copper title */
 :root {
-  /* dragon forest theme: canopy green + storm teal, from the Socotra photos */
-  --paper: #0f1510;
-  --surface: #172019;
-  --ink: #eef0e6;
-  --ink-soft: #a7ae9e;
-  --line: #2a3829;
-  --sea: #131b14;
-  --sky: #7fb3c2;
-  --sky-strong: #a6cbd6;
-  --sky-soft: #1b2a2c;
-  --copper: #b5c25a;
-  --copper-strong: #c7d26e;
-  --sand: #d8cfa8;
-  --leaf: #a8d08d;
-  --night: #0b100c;
-  --on-night: #f2f3ea;
-  color-scheme: dark;
+  /* light corporate theme: white paper, ink, one deep green accent */
+  --paper: #ffffff;
+  --surface: #f6f7f4;
+  --ink: #1d211f;
+  --ink-soft: #5c635f;
+  --line: #e3e5df;
+  --sea: #f3f4f0;
+  --sky: #2d6a5c;
+  --sky-strong: #23574b;
+  --sky-soft: #e4eeea;
+  --copper: #1f5f2a;
+  --copper-strong: #174a20;
+  --sand: #7a8a3a;
+  --leaf: #2e7d32;
+  --night: #1d211f;
+  --on-night: #ffffff;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -40,8 +40,8 @@
   /* aliases used by the map viewer */
   --color-basalt: var(--night);
   --color-on-basalt: var(--on-night);
-  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "Poppins", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Poppins", "IBM Plex Sans Arabic", sans-serif;
 }
 
 @layer base {
@@ -361,3 +361,36 @@ figure:hover .tilt-card { transform: rotate(0) translateY(-6px); }
 /* maps are view-only: no drag-to-save, no long-press save menu on phones */
 .no-save, .no-save img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .no-save img { -webkit-user-drag: none; }
+
+/* ---------- light corporate redesign (overrides the dark atlas surfaces) ---------- */
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { letter-spacing: 0; }
+.graticule { background-image: none; }
+.spot { background: var(--paper) !important; border-color: var(--line); border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(20, 30, 25, .04), 0 12px 30px -18px rgba(20, 30, 25, .18) !important; }
+.spot:hover { box-shadow: 0 2px 4px rgba(20, 30, 25, .05), 0 24px 44px -20px rgba(20, 30, 25, .25) !important; border-color: color-mix(in srgb, var(--copper) 30%, var(--line)); }
+.spot::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--copper) 6%, transparent), transparent 60%); }
+.sheet { background: var(--paper) !important; border-radius: 1.25rem !important;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 50px -30px rgba(20, 30, 25, .28) !important; }
+[dir="rtl"] .sheet { box-shadow: 0 0 0 1px var(--line), 0 24px 50px -30px rgba(20, 30, 25, .28) !important; }
+.panel-inset { background: var(--surface) !important; box-shadow: none !important; }
+.tab-off { background: var(--paper) !important; box-shadow: 0 0 0 1px var(--line) !important; }
+.tab-off:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--copper) 40%, var(--line)) !important; }
+.tab-on { background: var(--copper) !important; color: #fff !important; box-shadow: 0 10px 24px -12px rgba(31, 95, 42, .6) !important; transform: none; }
+.tab-on .text-\[\#5d6555\] { color: rgba(255,255,255,.75) !important; }
+.pill-raised { box-shadow: none !important; }
+.glass { background: color-mix(in srgb, #ffffff 82%, transparent) !important; border-color: var(--line) !important;
+  box-shadow: 0 10px 30px -18px rgba(20, 30, 25, .25) !important; }
+.btn-copper { box-shadow: 0 10px 24px -12px rgba(31, 95, 42, .55) !important; }
+.h-depth { text-shadow: none; }
+.photo-depth { box-shadow: 0 24px 50px -28px rgba(20, 30, 25, .35) !important; }
+.tilt-card { border-color: #fff !important; box-shadow: 0 20px 40px -18px rgba(20, 30, 25, .35) !important; }
+.photo-card { box-shadow: 0 20px 40px -24px rgba(20, 30, 25, .45) !important; }
+.photo-card:hover { box-shadow: 0 30px 56px -24px rgba(20, 30, 25, .5) !important; }
+.map-frame { box-shadow: 0 0 0 1px #e3e5df, 0 18px 40px -24px rgba(20, 30, 25, .35) !important; padding: 8px; background: #fff; }
+.map-frame:hover { box-shadow: 0 0 0 1px #cfd5cc, 0 28px 50px -24px rgba(20, 30, 25, .42) !important; }
+.map-neatline { outline: 1px solid #d9ddd5; box-shadow: none; }
+
+/* hero */
+.hero-shade { background: linear-gradient(180deg, rgba(10, 16, 12, .55) 0%, rgba(10, 16, 12, .15) 35%, rgba(10, 16, 12, .25) 60%, rgba(10, 16, 12, .72) 100%); }
+.hero-progress { position: absolute; top: 0; inset-inline-start: 0; height: 3px; width: 12%; background: #2e7d32; }

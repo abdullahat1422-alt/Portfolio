@@ -238,7 +238,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 {t(ui.requestConsult)}
                 <span aria-hidden>{lang === "ar" ? "←" : "→"}</span>
               </a>
-              <a href="#maps" className="rounded-full bg-white px-7 py-3.5 font-semibold text-ink no-underline transition-colors hover:bg-white/90">
+              <a href="#maps" className="rounded-full bg-white px-7 py-3.5 font-semibold text-[#1d211f] no-underline transition-colors hover:bg-white/90">
                 {t(ui.viewMaps)}
               </a>
             </div>

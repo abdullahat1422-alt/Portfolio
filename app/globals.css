@@ -398,3 +398,37 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
 /* partner logos: full colour, gentle lift on hover */
 .partner img { transition: transform 300ms ease; }
 .partner:hover img { transform: scale(1.05); }
+
+/* ---------- night mood: same layout, dark surfaces; toggled from the header, remembered per visitor ---------- */
+html[data-theme="night"] {
+  --paper: #0e1311;
+  --surface: #151c19;
+  --ink: #e6ebe8;
+  --ink-soft: #9ba6a0;
+  --line: #26302b;
+  --sea: #121815;
+  --sky: #74b9a7;
+  --sky-strong: #8fcbbb;
+  --sky-soft: #18272236;
+  --copper: #2f8a3e;
+  --copper-strong: #3c9f4c;
+  --sand: #b3c266;
+  --leaf: #6dbb71;
+  --night: #080b0a;
+  color-scheme: dark;
+}
+html[data-theme="night"] body { transition: background-color .3s ease, color .3s ease; }
+html[data-theme="night"] .spot { box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgba(0,0,0,.7) !important; }
+html[data-theme="night"] .spot:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--copper) 45%, var(--line)), 0 26px 50px -24px rgba(0,0,0,.8) !important; }
+html[data-theme="night"] .spot::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--leaf) 10%, transparent), transparent 60%); }
+html[data-theme="night"] .sheet, html[data-theme="night"] [dir="rtl"] .sheet { box-shadow: 0 0 0 1px var(--line), 0 24px 50px -30px rgba(0,0,0,.8) !important; }
+html[data-theme="night"] .glass { background: color-mix(in srgb, #121815 84%, transparent) !important; box-shadow: 0 10px 30px -18px rgba(0,0,0,.8) !important; }
+html[data-theme="night"] .tab-on { box-shadow: 0 10px 24px -12px rgba(0,0,0,.8) !important; }
+html[data-theme="night"] .tilt-card { border-color: #26302b !important; }
+html[data-theme="night"] .map-frame { background: #151c19; box-shadow: 0 0 0 1px #26302b, 0 18px 40px -24px rgba(0,0,0,.8) !important; }
+html[data-theme="night"] .map-frame:hover { box-shadow: 0 0 0 1px #3a4740, 0 28px 50px -24px rgba(0,0,0,.9) !important; }
+html[data-theme="night"] .map-neatline { outline-color: #2c3731; }
+/* colour logos stay readable: each sits on a soft light tile */
+html[data-theme="night"] .partner { background: #f4f6f2; border-radius: 1rem; margin: 4px; }
+/* hard-coded light chips */
+html[data-theme="night"] .bg-white\/\[\.97\], html[data-theme="night"] .bg-white\/90 { background-color: color-mix(in srgb, #121815 95%, transparent) !important; }

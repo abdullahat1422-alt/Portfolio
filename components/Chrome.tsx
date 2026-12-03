@@ -28,6 +28,16 @@ export default function Chrome({
   const [active, setActive] = useState("top");
   const [open, setOpen] = useState(false);
   const [past, setPast] = useState(false);
+  const [night, setNight] = useState(false);
+  useEffect(() => setNight(document.documentElement.dataset.theme === "night"), []);
+  const toggleNight = () => {
+    const v = !night;
+    setNight(v);
+    if (v) document.documentElement.dataset.theme = "night";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("theme", v ? "night" : "day"); } catch {}
+  };
+  const nightLabel = lang === "ar" ? (night ? "الوضع النهاري" : "الوضع الليلي") : night ? "Day mood" : "Night mood";
   const bar = useRef<HTMLDivElement>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
@@ -112,6 +122,25 @@ export default function Chrome({
           >
             {langLabel}
           </a>
+          <button
+            type="button"
+            onClick={toggleNight}
+            aria-pressed={night}
+            aria-label={nightLabel}
+            title={nightLabel}
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-surface text-ink ring-1 ring-line transition-transform hover:scale-[1.06]"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              {night ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </>
+              ) : (
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              )}
+            </svg>
+          </button>
           <button
             ref={menuBtn}
             type="button"

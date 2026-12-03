@@ -428,7 +428,9 @@ html[data-theme="night"] .tilt-card { border-color: #26302b !important; }
 html[data-theme="night"] .map-frame { background: #151c19; box-shadow: 0 0 0 1px #26302b, 0 18px 40px -24px rgba(0,0,0,.8) !important; }
 html[data-theme="night"] .map-frame:hover { box-shadow: 0 0 0 1px #3a4740, 0 28px 50px -24px rgba(0,0,0,.9) !important; }
 html[data-theme="night"] .map-neatline { outline-color: #2c3731; }
-/* colour logos stay readable: each sits on a soft light tile */
-html[data-theme="night"] .partner { background: #f4f6f2; border-radius: 1rem; margin: 4px; }
+/* logos: night versions (light lettering, brand colours kept) swap in */
+.logo-night { display: none; }
+html[data-theme="night"] .logo-day { display: none; }
+html[data-theme="night"] .logo-night { display: block; }
 /* hard-coded light chips */
 html[data-theme="night"] .bg-white\/\[\.97\], html[data-theme="night"] .bg-white\/90 { background-color: color-mix(in srgb, #121815 95%, transparent) !important; }

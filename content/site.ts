@@ -725,12 +725,12 @@ export const certifications: { name: T; issuer: string }[] = [
 export const photoCredits = "Cover photos (rotating): coastline, nature reserve and escarpment in NEOM by NEOM; Rijal Almaa, Asir, by Abdullah Albeshri (Unsplash). Field and plants: Abdullah Alsumairi. Landscapes: Unsplash (Rikaz Basyouni, Mustafa Ahmed, Satishaa Javali, Glenov Brankovic, M K, Ayman Mokhtar)";
 
 // Organisations Abdullah has worked with (employment, collaboration, volunteering or contribution).
-export const partners: { name: T; logo: string | null; w?: number; h?: number }[] = [
-  { name: { ar: "المركز الوطني لتنمية الحياة الفطرية", en: "National Center for Wildlife" }, logo: "/logos/ncw.webp", w: 551, h: 183 },
-  { name: { ar: "المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", en: "National Center for Vegetation Cover" }, logo: "/logos/ncvc.svg", w: 184, h: 45 },
+export const partners: { name: T; logo: string | null; night?: string; w?: number; h?: number }[] = [
+  { name: { ar: "المركز الوطني لتنمية الحياة الفطرية", en: "National Center for Wildlife" }, logo: "/logos/ncw.webp", night: "/logos/night/ncw.webp", w: 551, h: 183 },
+  { name: { ar: "المركز الوطني لتنمية الغطاء النباتي ومكافحة التصحر", en: "National Center for Vegetation Cover" }, logo: "/logos/ncvc.svg", night: "/logos/night/ncvc.svg", w: 184, h: 45 },
   { name: { ar: "جامعة الملك سعود", en: "King Saud University" }, logo: "/logos/ksu.webp", w: 600, h: 231 },
-  { name: { ar: "جامعة الباحة", en: "Al-Baha University" }, logo: "/logos/albaha.webp", w: 221, h: 300 },
-  { name: { ar: "البحر الأحمر الدولية", en: "Red Sea Global" }, logo: "/logos/rsg.svg", w: 300, h: 113 },
+  { name: { ar: "جامعة الباحة", en: "Al-Baha University" }, logo: "/logos/albaha.webp", night: "/logos/night/albaha.webp", w: 221, h: 300 },
+  { name: { ar: "البحر الأحمر الدولية", en: "Red Sea Global" }, logo: "/logos/rsg.svg", night: "/logos/night/rsg.svg", w: 300, h: 113 },
 ];
 
 export const ui = {

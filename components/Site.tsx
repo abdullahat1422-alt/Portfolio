@@ -269,7 +269,12 @@ export default function Site({ lang }: { lang: Lang }) {
               {partners.map((o, k) => (
                 <li key={k} className={`partner flex h-20 flex-col items-center justify-center px-2 text-center ${k === partners.length - 1 && partners.length % 2 ? "col-span-2 sm:col-span-1" : ""}`} title={t(o.name)}>
                   {o.logo ? (
-                    <img src={o.logo} alt={t(o.name)} width={o.w} height={o.h} loading="lazy" className={`w-auto object-contain ${(o.h ?? 0) > (o.w ?? 0) ? "h-[4.5rem] sm:h-[5.5rem]" : "h-11 max-w-[150px] sm:h-16 sm:max-w-[200px]"}`} />
+                    <>
+                      <img src={o.logo} alt={t(o.name)} width={o.w} height={o.h} loading="lazy" className={`${o.night ? "logo-day " : ""}w-auto object-contain ${(o.h ?? 0) > (o.w ?? 0) ? "h-[4.5rem] sm:h-[5.5rem]" : "h-11 max-w-[150px] sm:h-16 sm:max-w-[200px]"}`} />
+                      {o.night && (
+                        <img src={o.night} alt={t(o.name)} width={o.w} height={o.h} loading="lazy" className={`logo-night w-auto object-contain ${(o.h ?? 0) > (o.w ?? 0) ? "h-[4.5rem] sm:h-[5.5rem]" : "h-11 max-w-[150px] sm:h-16 sm:max-w-[200px]"}`} />
+                      )}
+                    </>
                   ) : (
                     <span className="text-[14px] font-semibold leading-snug text-ink/70">{t(o.name)}</span>
                   )}

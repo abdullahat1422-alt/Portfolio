@@ -204,16 +204,26 @@ export default function Site({ lang }: { lang: Lang }) {
       <main id="main">
         {/* 01 Hero: one full-bleed photo, one line, like a corporate landing page */}
         <section id="top" className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#0b100c] text-white lg:min-h-[92svh]">
+          {/* Cover rotates on every visit: the inline script picks one photo before paint,
+              so only that one file is downloaded. noscript keeps a fixed fallback. */}
           <img
-            src="/img/socotra-hillside-2400.webp"
-            srcSet="/img/socotra-hillside-1200.webp 1200w, /img/socotra-hillside-2400.webp 2400w"
+            id="hero-img"
             sizes="100vw"
             alt=""
             width={2400}
             height={1600}
             fetchPriority="high"
+            suppressHydrationWarning
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_60%]"
           />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){var a=["coast","reserve","cliff"],n=a[Math.floor(Math.random()*a.length)],i=document.getElementById("hero-img"),b="/img/hero-"+n+"-";i.srcset=b+"1200.webp 1200w, "+b+"2400.webp 2400w";i.src=b+"2400.webp";})();`,
+            }}
+          />
+          <noscript>
+            <img src="/img/hero-reserve-2400.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_60%]" />
+          </noscript>
           <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
           <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-32 sm:px-6 lg:pb-24">
             <p className="fade-in inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1 text-[13px] font-medium ring-1 ring-white/25 backdrop-blur">

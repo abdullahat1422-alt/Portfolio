@@ -218,7 +218,7 @@ export default function Site({ lang }: { lang: Lang }) {
           />
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){var a=["coast","reserve","cliff"],n=a[Math.floor(Math.random()*a.length)],i=document.getElementById("hero-img"),b="/img/hero-"+n+"-";i.srcset=b+"1200.webp 1200w, "+b+"2400.webp 2400w";i.src=b+"2400.webp";})();`,
+              __html: `(function(){var a=["coast","reserve","cliff","rijal"],n=a[Math.floor(Math.random()*a.length)],i=document.getElementById("hero-img"),b="/img/hero-"+n+"-";i.srcset=b+"1200.webp 1200w, "+b+"2400.webp 2400w";i.src=b+"2400.webp";})();`,
             }}
           />
           <noscript>

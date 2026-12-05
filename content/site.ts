@@ -45,7 +45,7 @@ export const person = {
   ] as { n: string | T; l: T }[],
 };
 
-export type MapImage = { src: string; caption: T; w: number; h: number };
+export type MapImage = { src: string; caption: T; w: number; h: number; lang?: "ar" | "en" };
 export type Project = {
   id: string;
   title: T;
@@ -53,24 +53,79 @@ export type Project = {
   line: T;
   highlight?: T;
   tools: string[];
-  card: { src: string; src720: string; w: number; h: number; alt: T; aspect?: string };
+  card: { src: string; src720: string; w: number; h: number; alt: T; aspect?: string; srcEn?: string; src720En?: string };
   gallery: MapImage[];
   link?: { href: string; label: T };
   credit?: T;
   related?: { id: string; label: T };
-  category: "reserves" | "3d" | "climate" | "research";
+  category: "apps" | "reserves" | "3d" | "climate" | "research";
   details?: {
     fullTitle: T;
     meta: T[];
     metrics: { value: string; label: T }[];
     sections: { title: T; body?: T; list?: { ar: string[]; en: string[] } }[];
-    download?: { href: string; size: string; label: T };
+    download?: { href: string; size: string; label: T; hrefEn?: string; sizeEn?: string };
     video?: { src: string; poster: string; caption: T };
     credits?: string;
   };
 };
 
 export const projects: Project[] = [
+  {
+    id: "talkvey",
+    category: "apps",
+    title: { ar: "Talkvey", en: "Talkvey" },
+    status: { ar: "2026 · تطبيق مباشر", en: "2026 · Live app" },
+    line: {
+      ar: "تطبيق ميداني يعمل بدون إنترنت، يحوّل ما تراه وتقوله في الميدان إلى تقرير وخريطة وبيانات جاهزة.",
+      en: "An offline field app that turns what you see and say in the field into a ready report, map and dataset.",
+    },
+    highlight: { ar: "⁦Walk. Talk. Survey.⁩", en: "Walk. Talk. Survey." },
+    tools: ["Offline-first", "Field survey", "Biodiversity", "GIS", "Arabic / English"],
+    link: { href: "https://veg-field-survey.vercel.app", label: { ar: "جرّب التطبيق", en: "Try the app" } },
+    card: { src: "/projects/talkvey/cover-ar.webp", src720: "/projects/talkvey/cover-ar-800.webp", srcEn: "/projects/talkvey/cover-en.webp", src720En: "/projects/talkvey/cover-en-800.webp", w: 1600, h: 1000, aspect: "aspect-[16/10]", alt: { ar: "غلاف تطبيق Talkvey للمسح الميداني البيئي", en: "Talkvey environmental field survey app cover" } },
+    gallery: [
+      { src: "/projects/talkvey/ar-survey-map.webp", w: 780, h: 1688, lang: "ar", caption: { ar: "المسح مع المسار والسجلات على الخريطة", en: "Survey with track and records on the map" } },
+      { src: "/projects/talkvey/ar-record.webp", w: 780, h: 1688, lang: "ar", caption: { ar: "سجل واحد: الموقع يُلتقط تلقائياً", en: "A record: location captured automatically" } },
+      { src: "/projects/talkvey/ar-outputs.webp", w: 780, h: 1688, lang: "ar", caption: { ar: "المخرجات: تقرير وجداول وخريطة من شاشة واحدة", en: "Outputs: report, tables and map from one screen" } },
+      { src: "/projects/talkvey/brochure-ar-outside.webp", w: 1800, h: 1273, lang: "ar", caption: { ar: "البروشور: الوجه الخارجي", en: "Brochure: outside" } },
+      { src: "/projects/talkvey/brochure-ar-inside.webp", w: 1800, h: 1273, lang: "ar", caption: { ar: "البروشور: الوجه الداخلي", en: "Brochure: inside" } },
+      { src: "/projects/talkvey/en-survey-map.webp", w: 780, h: 1688, lang: "en", caption: { ar: "المسح مع المسار والسجلات على الخريطة", en: "Survey with track and records on the map" } },
+      { src: "/projects/talkvey/en-record.webp", w: 780, h: 1688, lang: "en", caption: { ar: "سجل واحد: الموقع يُلتقط تلقائياً", en: "A record: location captured automatically" } },
+      { src: "/projects/talkvey/en-outputs.webp", w: 780, h: 1688, lang: "en", caption: { ar: "المخرجات: تقرير وجداول وخريطة من شاشة واحدة", en: "Outputs: report, tables and map from one screen" } },
+      { src: "/projects/talkvey/brochure-en-outside.webp", w: 1800, h: 1273, lang: "en", caption: { ar: "البروشور: الوجه الخارجي", en: "Brochure: outside" } },
+      { src: "/projects/talkvey/brochure-en-inside.webp", w: 1800, h: 1273, lang: "en", caption: { ar: "البروشور: الوجه الداخلي", en: "Brochure: inside" } },
+    ],
+    details: {
+      fullTitle: { ar: "Talkvey: تطبيق المسح الميداني البيئي", en: "Talkvey: environmental field survey app" },
+      meta: [
+        { ar: "تقنية بيئية · تطبيق ميداني", en: "Environmental technology · Field app" },
+        { ar: "المملكة العربية السعودية", en: "Saudi Arabia" },
+        { ar: "الفريق: عبدالله السميري، باحث بيئي · عبدالعزيز السميري، مهندس ذكاء اصطناعي", en: "Team: Abdullah Alsumairi, Environmental Researcher · Abdulaziz Alsumairi, AI Engineer" },
+      ],
+      metrics: [
+        { value: "1", label: { ar: "امشِ: مسارك ونقاطك تُسجَّل بالـGPS", en: "Walk: your track and points are logged by GPS" } },
+        { value: "2", label: { ar: "تكلّم: صورة وملاحظة صوتية لكل سجل", en: "Talk: a photo and a voice note for every record" } },
+        { value: "3", label: { ar: "امسح: تقرير وخريطة وبيانات جاهزة", en: "Survey: report, map and data, ready to go" } },
+      ],
+      download: { href: "/projects/talkvey/Talkvey_Brochure_AR.pdf", size: "195 KB", hrefEn: "/projects/talkvey/Talkvey_Brochure_EN.pdf", sizeEn: "409 KB", label: { ar: "حمّل البروشور", en: "Download the brochure" } },
+      sections: [
+        { title: { ar: "نظرة عامة", en: "Overview" }, body: { ar: "Talkvey تطبيق سعودي للمسح الميداني البيئي. تمشي في الموقع، وتصوّر، وتتكلّم بملاحظاتك، والتطبيق يسجّل المكان والوقت ويرتّب كل سجل، حتى بدون إنترنت.", en: "Talkvey is a Saudi-made app for environmental field surveys. You walk the site, take photos and speak your notes. The app records the place and time, keeps every record in order, and works without internet." } },
+        { title: { ar: "التحدي", en: "The challenge" }, body: { ar: "بيانات الميدان غالبًا تتوزّع بين دفاتر وصور متفرقة وتسجيلات صوتية، وتحويلها إلى تقرير يأخذ أيامًا في المكتب، مع فجوات وعدم اتساق.", en: "Field data usually ends up spread across notebooks, scattered photos and voice memos. Turning it into a report takes days at the office, with gaps and inconsistencies along the way." } },
+        { title: { ar: "الهدف", en: "The goal" }, body: { ar: "اختصار المسافة بين الميدان والتقرير، ببيانات مسح بيئي موحّدة وموثّقة وقابلة للمراجعة.", en: "Shorten the path from field to report, with environmental survey data that is consistent, documented and easy to review." } },
+        { title: { ar: "المخرجات", en: "Outputs" }, list: {
+          ar: ["تقرير مبدئي عربي وإنجليزي", "خريطة المسح", "جداول السجلات والأنواع والصور", "معيار بيانات التنوع الحيوي", "طبقات لبرامج نظم المعلومات الجغرافية", "ملف Google Earth مع الصور", "برومبت جاهز لإكمال التقرير بالذكاء الاصطناعي"],
+          en: ["Bilingual preliminary report", "Survey map", "Records, species and photo tables", "Biodiversity data standard", "GIS layers", "Google Earth file with photos", "A ready prompt to finish the report with AI"],
+        } },
+        { title: { ar: "لمن", en: "Who it is for" }, list: {
+          ar: ["المستشارون البيئيون وفرق تقييم الأثر البيئي", "فرق المحميات والحياة الفطرية", "مشاريع التشجير وإعادة التأهيل البيئي", "الباحثون وطلاب الدراسات العليا"],
+          en: ["Environmental consultants and EIA teams", "Protected-area and wildlife teams", "Afforestation and restoration projects", "Researchers and graduate students"],
+        } },
+        { title: { ar: "الحالة", en: "Status" }, body: { ar: "متاح الآن كتطبيق ويب يعمل على الجوال. نسختا iOS وAndroid قيد التخطيط.", en: "Live now as a mobile-friendly web app. iOS and Android versions are in planning." } },
+      ],
+      credits: "Screens show sample data only (a demo survey at Wadi Hanifah).",
+    },
+  },
   {
     id: "remote-sensing-3d-terrain-shada",
     category: "3d",
@@ -779,6 +834,7 @@ export const ui = {
   statProjects: { ar: "مشاريع", en: "Projects" },
   statCerts: { ar: "شهادة ودورة", en: "Certificates" },
   cats: {
+    apps: { ar: "التقنية البيئية والتطبيقات الميدانية", en: "Environmental tech & field apps" },
     "3d": { ar: "الخرائط ثلاثية الأبعاد", en: "3D terrain mapping" },
     reserves: { ar: "المحميات وخطوط الأساس", en: "Reserves & baselines" },
     climate: { ar: "المناخ والتطبيقات التفاعلية", en: "Climate & interactive apps" },

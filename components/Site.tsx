@@ -571,8 +571,9 @@ export default function Site({ lang }: { lang: Lang }) {
             </div>
 
             <footer className="mt-20 flex flex-col items-center gap-4 border-t border-line pt-8 text-center sm:flex-row sm:text-start">
-              <img src="/img/logo-mark.webp" alt="ALSUMAIRI" width={240} height={214} loading="lazy" className="h-12 w-auto" />
-              <p className="text-sm text-ink-soft">{t(person.name)}{sep}{t(ui.footer)}</p>
+              <img src="/img/logo-alsumairi.webp" alt="ALSUMAIRI" width={900} height={651} loading="lazy" className="logo-day h-20 w-auto" />
+              <img src="/img/logo-alsumairi-night.webp" alt="ALSUMAIRI" width={900} height={651} loading="lazy" className="logo-night h-20 w-auto" />
+              <p className="shrink-0 whitespace-nowrap text-sm text-ink-soft">{t(person.name)}{sep}{t(ui.footer)}</p>
               <p className="text-[11px] text-ink-soft/70 sm:ms-auto" dir="ltr">Photos: {photoCredits}</p>
             </footer>
           </div>

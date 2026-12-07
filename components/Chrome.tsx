@@ -93,11 +93,9 @@ export default function Chrome({
 
       <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-paper/90 via-paper/60 to-transparent px-3 pb-4 pt-3 sm:px-6">
         <div className="glass relative mx-auto flex max-w-6xl items-center gap-2 overflow-hidden rounded-full py-2 pe-2 ps-3 sm:ps-4">
-          <a href="#top" className="flex min-w-0 items-center gap-2.5 font-semibold no-underline">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f3ecdc] p-1 shadow-[inset_0_-1px_0_rgba(0,0,0,.15)]">
-              <img src="/img/logo-mark.webp" alt="" width={240} height={214} className="h-auto w-full" />
-            </span>
-            <span className="truncate">{name}</span>
+          <a href="#top" aria-label={name} className="flex min-w-0 shrink-0 items-center px-1 no-underline">
+            <img src="/img/logo-calli.webp" alt="" width={480} height={271} className="logo-day h-8 w-auto sm:h-9" />
+            <img src="/img/logo-calli-night.webp" alt="" width={480} height={271} className="logo-night h-8 w-auto sm:h-9" />
           </a>
           <nav className="ms-auto hidden items-center gap-1 md:flex" aria-label={labels.sections}>
             {navItems.map((i) => {

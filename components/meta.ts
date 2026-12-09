@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { SITE_URL, person, type Lang } from "@/content/site";
 
 export function buildMetadata(lang: Lang): Metadata {
-  const title = `${person.name[lang]} | ${person.title[lang]}`;
+  const title = `${person.name[lang]} — ${person.title[lang]}`;
   const description = person.lead[lang];
   return {
     metadataBase: new URL(SITE_URL),

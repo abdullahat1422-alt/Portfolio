@@ -21,8 +21,8 @@ export const contact = {
 export const person = {
   name: { ar: "عبدالله السميري", en: "Abdullah Alsumairi" },
   title: {
-    ar: "أخصائي بيئي واستشاري GIS ونمذجة مكانية",
-    en: "Environmental Specialist and GIS & Spatial Modeling Consultant",
+    ar: "أخصائي بيئي | GIS والاستشعار عن بعد والنمذجة المكانية",
+    en: "Environmental Specialist | GIS, Remote Sensing & Spatial Modeling",
   },
   tags: [
     { ar: "محلل بيانات بيئية", en: "Environmental Data Analyst" },
@@ -714,10 +714,10 @@ export const experience: { period: T; role: T; org: T; points: T[] }[] = [
   },
   {
     period: { ar: "يوليو 2026 – الآن", en: "Jul 2026 – present" },
-    role: { ar: "استشاري مستقل في GIS والنمذجة البيئية", en: "Independent GIS & Environmental Modeling Consultant" },
+    role: { ar: "عمل مستقل في GIS والنمذجة المكانية", en: "Freelance GIS & Spatial Modeling" },
     org: { ar: "عمل حر، الرياض", en: "Freelance, Riyadh" },
     points: [
-      { ar: "استشارات في GIS والاستشعار عن بعد والنمذجة المكانية لعدة جهات في مشاريع الخرائط والتحليل البيئي.", en: "GIS, remote sensing and spatial modeling consultancy for multiple organizations." },
+      { ar: "تنفيذ مشاريع خرائط وتحليل مكاني بالـGIS والاستشعار عن بعد لعدة جهات.", en: "Mapping and spatial analysis projects in GIS and remote sensing for several organizations." },
       { ar: "بناء طبقات بيانات وطنية بدقة 30 م وسير عمل قابل للتكرار في R وPython.", en: "National 30 m datasets and reproducible R/Python workflows." },
     ],
   },

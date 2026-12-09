@@ -283,7 +283,7 @@ export const projects: Project[] = [
     ],
     details: {
       fullTitle: { ar: "محمية الإمام عبدالرحمن بن فيصل — إعادة بناء الحدود وأطلس خط الأساس البيئي", en: "Imam Abdulrahman bin Faisal Reserve — Boundary Reconstruction & Ecological Baseline Atlas" },
-      meta: [{ ar: "GIS · الاستشعار عن بعد · نمذجة التضاريس والهيدرولوجيا · الخرائط ثلاثية الأبعاد", en: "GIS · Remote sensing · Terrain & hydrological modelling · 3D cartography" }, { ar: "منطقة الرياض (ضرما / المزاحمية)", en: "Riyadh Region, Saudi Arabia (Dhurma / Al-Muzahimiyah)" }, { ar: "استشاري GIS واستشعار عن بعد (محلل منفرد)", en: "GIS & remote-sensing consultant (sole analyst)" }],
+      meta: [{ ar: "GIS · الاستشعار عن بعد · نمذجة التضاريس والهيدرولوجيا · الخرائط ثلاثية الأبعاد", en: "GIS · Remote sensing · Terrain & hydrological modelling · 3D cartography" }, { ar: "منطقة الرياض (ضرما / المزاحمية)", en: "Riyadh Region, Saudi Arabia (Dhurma / Al-Muzahimiyah)" }, { ar: "محلل منفرد: GIS والاستشعار عن بعد", en: "Sole analyst: GIS & remote sensing" }],
       metrics: [
         { value: "4,323.8", label: { ar: "كم² المساحة المعاد بناؤها (الرسمية 4,310، +0.32%)", en: "km² reconstructed area (official 4,310, +0.32%)" } },
         { value: "±547 m", label: { ar: "عدم اليقين الموضعي عند 68% (±1,073 م عند 95%)", en: "positional uncertainty at 68% (±1,073 m at 95%)" } },
@@ -375,7 +375,7 @@ export const projects: Project[] = [
     ],
     details: {
       fullTitle: { ar: "تقرير خط الأساس للمشهد البيئي – محمية الإمام عبدالرحمن بن فيصل", en: "Ecological Landscape Baseline Report – Imam Abdulrahman bin Faisal Reserve" },
-      meta: [{ ar: "GIS · الاستشعار عن بعد · نمذجة ثلاثية الأبعاد · تحليل متعدد المعايير · تصميم المسح الميداني", en: "GIS · Remote sensing · 3D landscape visualisation · Multi-criteria analysis · Field-survey design" }, { ar: "منطقة الرياض · تقرير رقم AAS-GIS-2026-01", en: "Riyadh Region · Report No. AAS-GIS-2026-01" }, { ar: "استشاري GIS واستشعار عن بعد ونمذجة ثلاثية الأبعاد (محلل منفرد)", en: "GIS, remote-sensing & 3D landscape consultant (sole analyst)" }],
+      meta: [{ ar: "GIS · الاستشعار عن بعد · نمذجة ثلاثية الأبعاد · تحليل متعدد المعايير · تصميم المسح الميداني", en: "GIS · Remote sensing · 3D landscape visualisation · Multi-criteria analysis · Field-survey design" }, { ar: "منطقة الرياض · تقرير رقم AAS-GIS-2026-01", en: "Riyadh Region · Report No. AAS-GIS-2026-01" }, { ar: "محلل منفرد: GIS والاستشعار عن بعد والنمذجة ثلاثية الأبعاد", en: "Sole analyst: GIS, remote sensing & 3D landscape modelling" }],
       metrics: [
         { value: "4,323", label: { ar: "كم² مساحة المحمية", en: "km² reserve area" } },
         { value: "12", label: { ar: "مرحلة، وتقرير من 59 صفحة", en: "phases, 59-page report" } },

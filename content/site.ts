@@ -14,7 +14,7 @@ export const contact = {
   phone: "+966541819214",
   whatsapp: "https://wa.me/966541819214",
   linkedin: "https://www.linkedin.com/in/abdullah-alsumairi11",
-  cv: "/Abdullah_Alsumairi_CV_2026.pdf",
+  cv: "/Abdullah_Alsumairi_CV_2027.pdf",
   vcard: "/abdullah-alsumairi.vcf",
 };
 
@@ -58,7 +58,7 @@ export type Project = {
   link?: { href: string; label: T };
   credit?: T;
   related?: { id: string; label: T };
-  category: "apps" | "reserves" | "3d" | "climate" | "research";
+  category: "apps" | "platforms" | "reserves" | "3d" | "climate" | "research";
   details?: {
     fullTitle: T;
     meta: T[];
@@ -226,6 +226,79 @@ export const projects: Project[] = [
         { title: { ar: "حدود الدراسة", en: "Limitations" }, body: { ar: "حدود منطقة الدراسة محددة من قبلي وليست الحدود الرسمية. المبالغة الرأسية ×10 للوضوح فقط. مؤشرات NDVI وSAVI وNDMI طيفية وليست أنواعاً نباتية أو كتلة حيوية؛ خريطة التغير تقارن تاريخين ولا تنسب أسباباً؛ والتصريف شبكة محتملة محسوبة من نموذج 30 م وليست أودية مسوحة أو خطر سيول.", en: "Study-area boundary defined by the author — not the official boundary. ×10 vertical exaggeration is for readability only. NDVI/SAVI/NDMI are spectral indicators, not species or biomass; the change map compares two dates and does not attribute causes; drainage is a modelled potential network (30 m DSM), not surveyed wadis or flood risk." } },
       ],
       credits: "Contains modified Copernicus Sentinel data 2018, 2026. Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the EU and ESA. ESA WorldCover 2021 v200 (CC BY 4.0).",
+    },
+  },
+  {
+    id: "dracaena",
+    category: "platforms",
+    title: { ar: "دراسينا Dracaena", en: "Dracaena" },
+    status: { ar: "2026 · منصة مباشرة", en: "2026 · Live platform" },
+    line: {
+      ar: "منصة مفتوحة ثنائية اللغة تكون نقطة انطلاق لأبحاث التنوع الحيوي في المملكة: سجلات منشورة على خريطة، ومكتبة دراسات، ودليل للمعاشب والجهات.",
+      en: "An open, bilingual starting point for biodiversity research in Saudi Arabia: published records on a map, a study library, and a directory of herbaria and institutions.",
+    },
+    tools: ["Biodiversity data", "Web mapping", "POWO / WCVP", "GBIF", "Arabic / English"],
+    link: { href: "https://dracaena.vercel.app", label: { ar: "افتح المنصة", en: "Open the platform" } },
+    card: { src: "/projects/dracaena/home-ar.webp", src720: "/projects/dracaena/home-ar-800.webp", srcEn: "/projects/dracaena/home-en.webp", src720En: "/projects/dracaena/home-en-800.webp", w: 1800, h: 1125, aspect: "aspect-[16/10]", alt: { ar: "الصفحة الرئيسية لمنصة دراسينا مع خريطة السجلات", en: "Dracaena home page with the records map" } },
+    gallery: [
+      { src: "/projects/dracaena/home-ar.webp", w: 1800, h: 1125, lang: "ar", caption: { ar: "الصفحة الرئيسية وخريطة السجلات", en: "Home and the records map" } },
+      { src: "/projects/dracaena/library-ar.webp", w: 1800, h: 1125, lang: "ar", caption: { ar: "مكتبة الدراسات", en: "Study library" } },
+      { src: "/projects/dracaena/regions-ar.webp", w: 1800, h: 1125, lang: "ar", caption: { ar: "السجلات والأنواع حسب المنطقة الإدارية", en: "Records and species by administrative region" } },
+      { src: "/projects/dracaena/time-ar.webp", w: 1800, h: 1125, lang: "ar", caption: { ar: "السجلات عبر الزمن", en: "Records through time" } },
+      { src: "/projects/dracaena/home-en.webp", w: 1800, h: 1125, lang: "en", caption: { ar: "الصفحة الرئيسية وخريطة السجلات", en: "Home and the records map" } },
+      { src: "/projects/dracaena/regions-en.webp", w: 1800, h: 1125, lang: "en", caption: { ar: "السجلات والأنواع حسب المنطقة الإدارية", en: "Records and species by administrative region" } },
+      { src: "/projects/dracaena/time-en.webp", w: 1800, h: 1125, lang: "en", caption: { ar: "السجلات عبر الزمن", en: "Records through time" } },
+    ],
+    details: {
+      fullTitle: { ar: "دراسينا: نقطة انطلاق أبحاث التنوع الحيوي في المملكة", en: "Dracaena: a starting point for biodiversity research in Saudi Arabia" },
+      meta: [
+        { ar: "تصميم وتطوير فردي", en: "Designed and built independently" },
+        { ar: "أرقام المنصة في ديسمبر 2026", en: "Platform figures as of December 2026" },
+      ],
+      metrics: [
+        { value: "50,243", label: { ar: "سجل منشور", en: "published records" } },
+        { value: "3,065", label: { ar: "نوع", en: "species" } },
+        { value: "188", label: { ar: "مجموعة بيانات", en: "datasets" } },
+      ],
+      sections: [
+        { title: { ar: "ماذا تقدم", en: "What it offers" }, list: {
+          ar: ["سجلات منشورة للنباتات والثدييات والزواحف والبرمائيات", "مكتبة دراسات قابلة للبحث والتصفية", "دليل للمعاشب والجهات وقواعد البيانات", "ملخصات بحثية لكل نوع ولكل منطقة"],
+          en: ["Published records of plants, mammals, reptiles and amphibians", "A searchable, filterable study library", "A directory of herbaria, institutions and databases", "Research summaries by species and by region"],
+        } },
+        { title: { ar: "جودة البيانات", en: "Data quality" }, body: { ar: "طوبقت الأسماء العلمية مع POWO وWCVP. الأنواع الحساسة تُعرض على مستوى المنطقة فقط، بدون مواقعها الدقيقة.", en: "Scientific names are checked against POWO and WCVP. Sensitive species are shown by region only, without precise locations." } },
+      ],
+      credits: "Base map: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.",
+    },
+  },
+  {
+    id: "saudi-native-flora",
+    category: "platforms",
+    title: { ar: "نباتات المملكة", en: "Saudi Native Flora" },
+    status: { ar: "2026 · موقع مباشر", en: "2026 · Live site" },
+    line: {
+      ar: "دليل بصري لـ59 نوعًا من النباتات المحلية في المملكة: صورة النبات واسمه وموطنه وخريطة انتشاره ومراجعه.",
+      en: "A visual field guide to 59 native Saudi plant species: photo, name, habitat, occurrence map and references for each.",
+    },
+    tools: ["Native plants", "WCVP", "GBIF", "Next.js", "Tailwind"],
+    link: { href: "https://saudi-native-flora.vercel.app", label: { ar: "افتح الدليل", en: "Open the guide" } },
+    card: { src: "/projects/saudi-native-flora/calotropis.webp", src720: "/projects/saudi-native-flora/calotropis-800.webp", w: 1800, h: 1125, aspect: "aspect-[16/10]", alt: { ar: "صفحة نبات العُشَر في دليل نباتات المملكة", en: "Calotropis procera page in the Saudi Native Flora guide" } },
+    gallery: [
+      { src: "/projects/saudi-native-flora/calotropis.webp", w: 1800, h: 1125, caption: { ar: "صفحة العُشَر", en: "Calotropis procera page" } },
+      { src: "/projects/saudi-native-flora/cover.webp", w: 1800, h: 1125, caption: { ar: "واجهة الدليل والتصنيفات", en: "Guide cover and plant groups" } },
+      { src: "/projects/saudi-native-flora/juniperus.webp", w: 1800, h: 1125, caption: { ar: "صفحة العرعر", en: "Juniperus procera page" } },
+    ],
+    details: {
+      fullTitle: { ar: "نباتات المملكة: دليل بصري للنباتات المحلية", en: "Saudi Native Flora: a visual guide to native plants" },
+      meta: [{ ar: "تصميم وتطوير فردي", en: "Designed and built independently" }],
+      metrics: [
+        { value: "59", label: { ar: "نوعًا محليًا", en: "native species" } },
+        { value: "26", label: { ar: "شجيرة", en: "shrubs" } },
+        { value: "17", label: { ar: "شجرة", en: "trees" } },
+      ],
+      sections: [
+        { title: { ar: "التحقق والمصادر", en: "Checks and sources" }, body: { ar: "روجعت أصالة كل نوع في المملكة مع WCVP، ولكل نوع خريطة سجلات من GBIF ومراجع موثقة.", en: "Native status is checked against WCVP, with GBIF occurrence maps and cited references for every species." } },
+      ],
+      credits: "Plant photos in the screenshots: Calotropis procera by Chase Mathey and Juniperus procera by Jacky Judas (iNaturalist, CC BY 4.0).",
     },
   },
   {
@@ -698,7 +771,7 @@ export const languages: { name: T; level: T }[] = [
 export const publications: { status: T; title: string; venue: string; href?: string; authors?: string; orgs?: T }[] = [
   { status: { ar: "منشور", en: "Published" }, title: "Escarpment refugia under threat: climate-driven redistribution modeling of four endemic succulent species in Saudi Arabia", venue: "BMC Ecology and Evolution, 2026", href: "https://doi.org/10.1186/s12862-026-02582-0", authors: "Al-Hashimi A, Darwish M, Al-farraj NS, Al-otaibi N, Al-otaibi A, Al-majed M, Al-amri SS, Boug A", orgs: { ar: "بالشراكة بين جامعة الملك سعود (قسم النبات والأحياء الدقيقة) والمركز الوطني لتنمية الحياة الفطرية", en: "A collaboration between King Saud University (Botany and Microbiology) and the National Center for Wildlife (NCW)" } },
   { status: { ar: "ماجستير", en: "M.Sc. thesis" }, title: "MaxEnt-based habitat suitability of five narrow-range endemic plants in Saudi Arabia", venue: "King Saud University, 2026" },
-  { status: { ar: "قيد النشر", en: "In preparation" }, title: "National-scale vegetation greenness dynamics in Saudi Arabia, 2016–2025", venue: "MODIS NDVI and ERA5" },
+  { status: { ar: "قيد الإعداد", en: "In preparation" }, title: "National-scale vegetation greenness dynamics in Saudi Arabia, 2016–2025", venue: "MODIS NDVI and ERA5" },
   { status: { ar: "قيد العمل", en: "In progress" }, title: "Climate change and habitat suitability of the genus Verbascum in the Arabian Peninsula", venue: "CMIP6" },
 ];
 
@@ -737,7 +810,7 @@ export const experience: { period: T; role: T; org: T; points: T[] }[] = [
   },
   {
     period: { ar: "أبريل – أغسطس 2025", en: "Apr – Aug 2025" },
-    role: { ar: "أخصائي بيئي", en: "Environmental Specialist" },
+    role: { ar: "متدرب، أخصائي بيئي", en: "Environmental Trainee" },
     org: { ar: "مكتب Environmental Way للاستشارات البيئية", en: "Environmental Way Consulting Office" },
     points: [
       { ar: "إعداد وثائق تقييم الأثر البيئي وتقارير التقييم الميداني وفق متطلبات المركز الوطني للرقابة على الالتزام البيئي.", en: "Prepared EIA documents and site assessment reports in line with NCEC requirements." },
@@ -838,6 +911,7 @@ export const ui = {
   statCerts: { ar: "شهادة ودورة", en: "Certificates" },
   cats: {
     apps: { ar: "التقنية البيئية والتطبيقات الميدانية", en: "Environmental tech & field apps" },
+    platforms: { ar: "منصات التنوع الحيوي", en: "Biodiversity platforms" },
     "3d": { ar: "الخرائط ثلاثية الأبعاد", en: "3D terrain mapping" },
     reserves: { ar: "المحميات وخطوط الأساس", en: "Reserves & baselines" },
     climate: { ar: "المناخ والتطبيقات التفاعلية", en: "Climate & interactive apps" },

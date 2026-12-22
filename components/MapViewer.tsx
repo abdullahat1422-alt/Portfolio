@@ -117,7 +117,7 @@ export default function MapViewer({ images, title, labels, dir, card, aspect = "
             draggable={false}
             className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${compact ? "object-cover" : "object-contain p-2"}`}
           />
-          <span className={`absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-full bg-night/85 font-medium text-on-night backdrop-blur ${compact ? "px-2 py-1 text-[11px]" : "px-3 py-1.5 text-[13px]"}`}>
+          <span className={`absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-full bg-night/85 font-medium text-on-night backdrop-blur ${compact ? "px-2 py-1 text-[12px]" : "px-3 py-1.5 text-[13px]"}`}>
             <svg aria-hidden width={compact ? 13 : 16} height={compact ? 13 : 16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5M11 8v6M8 11h6" />

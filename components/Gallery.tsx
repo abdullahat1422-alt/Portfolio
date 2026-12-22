@@ -14,7 +14,7 @@ export default function Gallery({
   allLabel,
   moreLabel,
   lessLabel,
-  first = 8,
+  picks,
 }: {
   items: G[];
   dir: "rtl" | "ltr";
@@ -22,13 +22,13 @@ export default function Gallery({
   allLabel: string;
   moreLabel: string;
   lessLabel: string;
-  first?: number;
+  picks: number[];
 }) {
   const groups = Array.from(new Set(items.map((g) => g.from)));
   const [filter, setFilter] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const list = filter ? items.filter((g) => g.from === filter) : items;
-  const shown = filter || all ? list : list.slice(0, first);
+  const shown = filter || all ? list : picks.map((k) => items[k]).filter(Boolean);
 
   const chip = (on: boolean) =>
     `shrink-0 rounded-full px-4 py-2 text-[14px] font-medium transition-all ${on ? "tab-on text-white" : "pill-raised bg-surface text-ink-soft ring-1 ring-line hover:text-ink"}`;
@@ -52,7 +52,7 @@ export default function Gallery({
             <MapViewer
               dir={dir}
               compact
-              aspect="aspect-square"
+              aspect="aspect-[4/3]"
               sizes="(min-width: 1024px) 270px, 50vw"
               title={g.caption}
               card={{ src: g.thumb, src720: g.thumb, w: g.tw, h: g.th, alt: g.caption }}
@@ -67,7 +67,7 @@ export default function Gallery({
         ))}
       </div>
 
-      {!filter && list.length > first && (
+      {!filter && list.length > picks.length && (
         <div className="mt-10 text-center">
           <button
             type="button"

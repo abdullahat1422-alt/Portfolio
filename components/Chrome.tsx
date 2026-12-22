@@ -91,7 +91,7 @@ export default function Chrome({
         {labels.skip}
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-paper/90 via-paper/60 to-transparent px-3 pb-4 pt-3 sm:px-6">
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pb-4 pt-3 sm:px-6">
         <div className="glass relative mx-auto flex max-w-6xl items-center gap-2 overflow-hidden rounded-full py-2 pe-2 ps-3 sm:ps-4">
           <a href="#top" aria-label={name} className="flex min-w-0 shrink-0 items-center px-1 no-underline">
             <img src="/img/logo-calli.webp" alt="" width={480} height={271} className="logo-day h-8 w-auto sm:h-9" />
@@ -170,7 +170,7 @@ export default function Chrome({
                     aria-current={active === i.id ? "true" : undefined}
                     className={`flex items-center gap-4 rounded-2xl px-4 py-3 no-underline ${active === i.id ? "bg-copper/15 text-copper" : "text-ink active:bg-surface"}`}
                   >
-                    <span className="w-7 font-[family-name:Anton] text-lg text-sand">{i.n}</span>
+                    <span className="w-7 text-[15px] tabular-nums text-ink-soft">{i.n}</span>
                     <span className="font-semibold">{i.label}</span>
                   </a>
                 </li>
@@ -181,7 +181,7 @@ export default function Chrome({
       </header>
 
       {/* Desktop page index */}
-      <nav aria-label={labels.sections} className="fixed end-5 top-1/2 z-30 hidden -translate-y-1/2 min-[1360px]:block">
+      <nav aria-label={labels.sections} className={`fixed end-5 top-1/2 z-30 hidden -translate-y-1/2 transition-opacity duration-300 min-[1360px]:block ${active === "top" ? "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100" : ""}`}>
         <ul className="flex flex-col gap-1.5">
           {items.map((i) => {
             const on = active === i.id;
@@ -191,8 +191,8 @@ export default function Chrome({
                   <span className={`whitespace-nowrap rounded-full bg-surface/90 px-2.5 py-0.5 text-[12px] font-medium text-ink opacity-0 ring-1 ring-line backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100`}>
                     {i.label}
                   </span>
-                  <span className={`font-[family-name:Anton] text-[13px] tabular-nums transition-all ${on ? "text-sand" : "text-ink-soft/50 group-hover:text-ink"}`}>{i.n}</span>
-                  <span aria-hidden className={`h-px transition-all ${on ? "w-7 bg-sand" : "w-3 bg-ink-soft/40 group-hover:w-5"}`} />
+                  <span className={`text-[12px] tabular-nums transition-all ${on ? "font-semibold text-copper" : "text-ink-soft/50 group-hover:text-ink"}`}>{i.n}</span>
+                  <span aria-hidden className={`h-px transition-all ${on ? "w-7 bg-copper" : "w-3 bg-ink-soft/40 group-hover:w-5"}`} />
                 </a>
               </li>
             );

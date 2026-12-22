@@ -75,12 +75,12 @@ export default function Layers({
           {p.highlight && <span className="rounded-full bg-paper px-3 py-0.5 text-[13px] font-medium text-ink ring-1 ring-line">{p.highlight}</span>}
         </div>
         <h3 className={`mt-3 font-extrabold ${big ? "text-2xl sm:text-[2rem]" : "text-xl"}`}>{p.title}</h3>
-        <p className="mt-2 max-w-2xl text-[16.5px] leading-relaxed text-ink-soft">{p.line}</p>
+        <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-ink-soft">{p.line}</p>
         <p className="mt-3 text-[13px] font-medium tracking-wide text-sky" dir="ltr" style={{ textAlign: dir === "rtl" ? "right" : "left" }}>
           {p.tools.join("  /  ")}
         </p>
         {p.link && (
-          <a href={p.link.href.startsWith("/") && dir === "ltr" ? `${p.link.href}?lang=en` : p.link.href} {...(p.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-copper/10 px-4 py-2 text-[15px] font-semibold text-copper no-underline ring-1 ring-copper/30 transition-colors hover:bg-copper/20">
+          <a href={p.link.href.startsWith("/") && dir === "ltr" ? `${p.link.href}?lang=en` : p.link.href} {...(p.link.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-copper/10 px-4 py-2 text-[15px] font-semibold text-copper no-underline ring-1 ring-copper/30 transition-colors hover:bg-copper/20">
             {p.link.label} {p.link.href.startsWith("http") ? "↗" : dir === "rtl" ? "←" : "→"}
           </a>
         )}
@@ -98,11 +98,11 @@ export default function Layers({
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-copper"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg>
             <span className="min-w-0">
               <span className="block text-[12px] font-semibold text-copper">{relatedLabel}</span>
-              <span className="block text-[14.5px] font-medium leading-snug">{p.related.label}</span>
+              <span className="block text-[15px] font-medium leading-snug">{p.related.label}</span>
             </span>
           </button>
         )}
-        {p.credit && <p className="mt-2 text-[11.5px] leading-relaxed text-ink-soft/80">{p.credit}</p>}
+        {p.credit && <p className="mt-2 text-[12px] leading-relaxed text-ink-soft/80">{p.credit}</p>}
         {p.details && <Details d={p.details} big={big} label={detailsLabel} creditsLabel={creditsLabel} />}
       </div>
     </div>
@@ -130,11 +130,6 @@ export default function Layers({
         aria-controls={`layer-${p.id}`}
         className={`layer-tab group flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-start transition-all ${on ? "tab-on bg-ink text-paper" : "tab-off bg-paper text-ink ring-1 ring-line hover:-translate-y-px hover:bg-white"}`}
       >
-        <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-md ring-1 ${on ? "ring-[#141a12]/25" : "ring-line"}`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={on ? "opacity-100" : "opacity-35"}>
-            {on ? <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z" /> : <path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.2 7.6A17 17 0 0 0 2 12s3.5 6 10 6a9 9 0 0 0 4-.9" />}
-          </svg>
-        </span>
         <span aria-hidden className="h-6 w-1.5 shrink-0 rounded-full" style={{ background: swatches[k % swatches.length] }} />
         <span className="min-w-0 flex-1">
           <span className="block line-clamp-2 pb-0.5 text-[15px] font-semibold leading-[1.55]">{p.title}</span>
@@ -164,7 +159,7 @@ export default function Layers({
                     <p className={`flex items-center gap-2 px-2 pb-1.5 text-[12px] font-bold tracking-wide text-copper ${k ? "pt-4" : "pt-1"}`}>
                       <span aria-hidden className="h-px w-3 bg-copper/60" />
                       {p.category}
-                      <span className="ms-auto rounded-full bg-paper px-2 text-[11px] font-semibold text-ink-soft tabular-nums">{items.filter((x) => x.category === p.category).length}</span>
+                      <span className="ms-auto rounded-full bg-paper px-2 text-[12px] font-semibold text-ink-soft tabular-nums">{items.filter((x) => x.category === p.category).length}</span>
                     </p>
                   )}
                   <Tab p={p} k={k} />
@@ -173,7 +168,7 @@ export default function Layers({
             </div>
           </div>
         </div>
-        <div id={`layer-${items[active].id}`} className="sheet col-span-8 rounded-[1.75rem] p-5">
+        <div id={`layer-${items[active].id}`} className="sheet sticky top-24 col-span-8 self-start rounded-[1.75rem] p-5">
           <Panel key={items[active].id} p={items[active]} k={active} big />
         </div>
       </div>
@@ -211,10 +206,10 @@ function Details({ d, big, label, creditsLabel }: { d: NonNullable<LayerItem["de
           <figcaption className="px-4 py-2 text-[13px] text-ink-soft bg-paper">{d.video.caption}</figcaption>
         </figure>
       )}
-      <ul className={`grid gap-2 ${big ? "grid-cols-3 sm:grid-cols-5" : "grid-cols-2"}`}>
+      <ul className={`grid gap-2 ${big ? (d.metrics.length === 3 ? "grid-cols-3" : "grid-cols-3 sm:grid-cols-5") : d.metrics.length === 3 ? "grid-cols-1" : "grid-cols-2"}`}>
         {d.metrics.map((m, i) => (
           <li key={i} className="rounded-2xl bg-paper px-3 py-3 ring-1 ring-line">
-            <p className="font-[family-name:var(--font-display)] text-xl font-extrabold leading-none text-copper" dir="ltr" style={{ textAlign: "start" }}>{m.value}</p>
+            <p className="font-[family-name:var(--font-display)] text-xl font-extrabold leading-none text-copper"><bdi dir="ltr">{m.value}</bdi></p>
             <p className="mt-1.5 text-[12px] leading-snug text-ink-soft">{m.label}</p>
           </li>
         ))}
@@ -253,7 +248,7 @@ function Details({ d, big, label, creditsLabel }: { d: NonNullable<LayerItem["de
             </div>
           ))}
           {d.credits && (
-            <p className="border-t border-line pt-4 text-[11.5px] leading-relaxed text-ink-soft/80" dir="ltr" lang="en" style={{ textAlign: "start" }}>
+            <p className="border-t border-line pt-4 text-[12px] leading-relaxed text-ink-soft/80" dir="ltr" lang="en" style={{ textAlign: "start" }}>
               <span className="font-semibold">{creditsLabel}: </span>
               {d.credits}
             </p>

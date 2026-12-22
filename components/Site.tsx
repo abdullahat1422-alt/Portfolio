@@ -8,6 +8,7 @@ import { partners,
   contact,
   projects,
   mapGallery,
+  galleryPicks,
   services,
   skills,
   languages,
@@ -90,42 +91,6 @@ function Photo({ id, alt, className, sizes }: { id: string; alt: string; classNa
   );
 }
 
-
-// Topographic contour rings drawn around the cover portrait (decorative, no real coordinates)
-function ringPaths(n = 9) {
-  const out: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const r0 = 150 + i * 42;
-    let d = "";
-    for (let j = 0; j <= 120; j++) {
-      const th = (j / 120) * 2 * Math.PI;
-      const r = r0 * (1 + 0.05 * Math.sin(3 * th + i * 0.8) + 0.035 * Math.sin(5 * th + i * 1.7) + 0.02 * Math.sin(2 * th - i));
-      d += `${j ? "L" : "M"}${(500 + r * Math.cos(th)).toFixed(1)} ${(500 + r * Math.sin(th) * 0.92).toFixed(1)}`;
-    }
-    out.push(d + "Z");
-  }
-  return out;
-}
-
-function Rings({ className }: { className?: string }) {
-  const paths = ringPaths();
-  return (
-    <svg aria-hidden viewBox="0 0 1000 1000" className={className} fill="none">
-      {paths.map((d, i) => (
-        <path
-          key={i}
-          d={d}
-          pathLength={1}
-          className="ring"
-          style={{ animationDelay: `${300 + i * 110}ms` }}
-          stroke={i % 4 === 3 ? "#7fb3c2" : "#c9d27a"}
-          strokeWidth={i % 4 === 3 ? 2.2 : 1.1}
-          strokeOpacity={i % 4 === 3 ? 0.75 : 0.42 - i * 0.025}
-        />
-      ))}
-    </svg>
-  );
-}
 
 export default function Site({ lang }: { lang: Lang }) {
   const t = <K extends { ar: string; en: string }>(o: K) => o[lang];
@@ -231,7 +196,7 @@ export default function Site({ lang }: { lang: Lang }) {
               {t(ui.available)}
             </p>
             <h1 className="fade-in mt-5 max-w-4xl text-[2.6rem] font-semibold leading-[1.15] sm:text-6xl lg:text-7xl">{t(person.name)}</h1>
-            <p className="fade-in mt-4 max-w-3xl text-[19px] font-light leading-snug text-white/90 sm:text-3xl">{t(person.title)}</p>
+            <p className="fade-in mt-4 max-w-3xl text-[20px] font-light leading-snug text-white/90 sm:text-3xl">{t(person.title)}</p>
             <p className="fade-in mt-3 text-[14px] text-white/70 sm:text-[15px]">{person.tags.map((g) => t(g)).join("  |  ")}</p>
             <div className="fade-in mt-9 flex flex-wrap gap-3">
               <a href="#contact" className="btn-copper inline-flex items-center gap-2 rounded-full bg-copper px-7 py-3.5 font-semibold text-white no-underline transition-colors hover:bg-copper-strong">
@@ -247,15 +212,15 @@ export default function Site({ lang }: { lang: Lang }) {
 
         {/* Key numbers, counted from the content itself */}
         <section aria-label={lang === "ar" ? "أرقام" : "Key numbers"} className="border-b border-line bg-paper">
-          <ul className="mx-auto grid max-w-5xl grid-cols-3 divide-x divide-line px-2 py-10 rtl:divide-x-reverse sm:py-14">
+          <ul className="mx-auto grid max-w-5xl grid-cols-3 px-2 py-10 sm:py-14">
             {[
               { n: mapGallery.length, pre: "+", l: t(ui.mapsBadge) },
               { n: projects.length, pre: "", l: t(ui.statProjects) },
               { n: certifications.length, pre: "", l: t(ui.statCerts) },
             ].map((x, k) => (
-              <li key={k} className="px-2 text-center">
+              <li key={k} className={`px-2 text-center ${k ? "border-s border-line" : ""}`}>
                 <p className="text-[2rem] font-light leading-none tabular-nums text-ink sm:text-5xl" data-count={x.n} data-prefix={x.pre}>{x.pre}{x.n}</p>
-                <p className="mt-3 text-[11.5px] font-medium uppercase tracking-[0.12em] text-ink-soft sm:text-[13px]">{x.l}</p>
+                <p className="mt-3 text-[12px] font-medium uppercase tracking-[0.12em] text-ink-soft sm:text-[13px]">{x.l}</p>
               </li>
             ))}
           </ul>
@@ -298,7 +263,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 </figcaption>
               </figure>
               <div className="lg:col-span-7">
-                <p className="reveal text-[17.5px] leading-loose text-ink-soft">{t(person.profile)}</p>
+                <p className="reveal text-[18px] leading-loose text-ink-soft">{t(person.profile)}</p>
                 <ul className="mt-8 grid gap-3 sm:grid-cols-3">
                   {person.stats.map((s, k) => (
                     <li key={k} className={`spot reveal d${k + 1} px-5 py-5`}>
@@ -308,7 +273,7 @@ export default function Site({ lang }: { lang: Lang }) {
                       >
                         {typeof s.n === "string" ? s.n : t(s.n)}
                       </p>
-                      <p className="mt-1.5 text-[13.5px] leading-snug text-ink-soft">{t(s.l)}</p>
+                      <p className="mt-1.5 text-[14px] leading-snug text-ink-soft">{t(s.l)}</p>
                     </li>
                   ))}
                 </ul>
@@ -353,7 +318,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <div id="gallery" className="mt-24">
               <div className="reveal flex items-end justify-between gap-4 border-b border-ink/10 pb-4">
                 <h3 className="text-2xl font-extrabold sm:text-4xl">{t(ui.gallery)}</h3>
-                <span className="font-[family-name:Anton] text-2xl text-copper">{mapGallery.length}</span>
+                <span className="text-2xl font-light tabular-nums text-ink-soft">{mapGallery.length}</span>
               </div>
               <Gallery
                 items={mapGallery.map((g) => ({ ...g, caption: t(g.caption), from: t(g.from) }))}
@@ -362,6 +327,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 allLabel={t(ui.all)}
                 moreLabel={t(ui.showAll)}
                 lessLabel={t(ui.showLess)}
+                picks={galleryPicks}
               />
             </div>
           </section>
@@ -389,10 +355,9 @@ export default function Site({ lang }: { lang: Lang }) {
                 <div key={s.photo} className={`reveal ${k % 3 === 1 ? "d1" : k % 3 === 2 ? "d2" : ""} photo-card group relative isolate aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-night sm:aspect-[4/3]`}>
                   <Photo id={s.photo} alt="" sizes="(min-width:1024px) 380px, 50vw" className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-110" />
                   <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b100c]/90 via-[#0b100c]/35 to-transparent" />
-                  <span aria-hidden className="absolute start-4 top-4 font-[family-name:Anton] text-lg text-white/70 sm:start-6 sm:top-5">{String(k + 1).padStart(2, "0")}</span>
                   <div className="flex h-full flex-col justify-end p-4 text-white sm:p-6">
                     <h3 className="text-[16px] font-bold leading-snug sm:text-xl">{t(s.title)}</h3>
-                    <p className="mt-1 max-h-0 overflow-hidden text-[13px] leading-snug text-white/85 opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100 sm:text-[14.5px] max-lg:max-h-24 max-lg:opacity-100">{t(s.line)}</p>
+                    <p className="mt-1.5 text-[13px] leading-snug text-white/85 sm:text-[15px]">{t(s.line)}</p>
                   </div>
                 </div>
               ))}
@@ -438,18 +403,25 @@ export default function Site({ lang }: { lang: Lang }) {
                           <span className="text-[13px] text-sky">{t(s.usedIn)}</span>
                         )}
                       </p>
-                      <ul className="mt-2 flex flex-wrap gap-1.5">
-                        {s.tools.map((tool) => (
-                          <li key={tool} className="rounded-full bg-paper px-3 py-1 text-[13.5px] ring-1 ring-line">
-                            {pick(tool, lang)}
-                          </li>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
+                        {s.tools.map((tool, j) => (
+                          <span key={tool}>
+                            <span className="whitespace-nowrap">
+                              <bdi>{pick(tool, lang)}</bdi>
+                              {j < s.tools.length - 1 && <span aria-hidden className="ms-1.5 text-copper/60">·</span>}
+                            </span>{" "}
+                          </span>
                         ))}
-                      </ul>
+                      </p>
                     </li>
                   ))}
                   <li>
                     <span className="font-semibold">{t(ui.langs)}: </span>
-                    <span className="text-ink-soft">{languages.map((l) => `${t(l.name)} (${t(l.level)})`).join(sep)}</span>
+                    <span className="text-ink-soft">
+                      {languages.map((l, j) => (
+                        <span key={j} className="inline-block whitespace-nowrap">{t(l.name)} ({t(l.level)}){j < languages.length - 1 ? sep : ""}&nbsp;</span>
+                      ))}
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -465,11 +437,11 @@ export default function Site({ lang }: { lang: Lang }) {
                 <p className="mt-2 text-sm text-ink-soft" dir="auto">{t(nameNote)}</p>
                 <ul className="mt-6 space-y-5">
                   {publications.map((p, k) => (
-                    <li key={k} className="flex gap-3">
-                      <span className={`mt-0.5 h-fit shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-medium ${k === 0 ? "bg-leaf/12 text-leaf" : "bg-paper text-ink-soft ring-1 ring-line"}`}>
+                    <li key={k} className="grid grid-cols-[4.75rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr]">
+                      <span className={`mt-0.5 h-fit w-fit rounded-full px-2.5 py-0.5 text-[12px] font-medium ${k === 0 ? "bg-leaf/12 text-leaf" : "bg-paper text-ink-soft ring-1 ring-line"}`}>
                         {t(p.status)}
                       </span>
-                      <span dir="ltr" lang="en" className="text-[14.5px] leading-snug" style={{ textAlign: lang === "ar" ? "right" : "left" }}>
+                      <span dir="ltr" lang="en" className="text-[15px] leading-snug" style={{ textAlign: lang === "ar" ? "right" : "left" }}>
                         {p.href ? (
                           <a href={p.href} target="_blank" rel="noopener" className="font-medium text-sky no-underline hover:underline">
                             {p.title}
@@ -498,7 +470,9 @@ export default function Site({ lang }: { lang: Lang }) {
                   ))}
                 </ul>
                 <a href={award.href} target="_blank" rel="noopener" className="mt-8 flex items-center gap-4 rounded-2xl bg-paper p-4 no-underline ring-1 ring-line hover:ring-copper">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-copper/12 text-xl">🏆</span>
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-copper/12 text-copper">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3.5 3.5 0 0 0 3.4 3.5M17 6h3v1a3.5 3.5 0 0 1-3.4 3.5M12 14v3M8.5 20h7M10 17h4l.6 3H9.4z" /></svg>
+                  </span>
                   <span>
                     <span className="block font-semibold">{t(award.title)}</span>
                     <span className="block text-sm text-ink-soft">{t(award.org)}</span>
@@ -509,13 +483,13 @@ export default function Site({ lang }: { lang: Lang }) {
               <div className="spot reveal d1 p-6 sm:p-8 lg:col-span-5">
                 <h3 className="flex items-baseline justify-between text-xl font-bold">
                   {t(ui.certs)}
-                  <span className="font-[family-name:Anton] text-2xl font-normal text-copper">{certifications.length}</span>
+                  <span className="text-2xl font-light tabular-nums text-ink-soft">{certifications.length}</span>
                 </h3>
                 <ul className="mt-6 grid gap-2">
                   {certifications.slice(0, 6).map((c, k) => (
                     <li key={k} className="rounded-xl bg-paper px-4 py-3 ring-1 ring-line">
                       <p className="text-[15px] font-medium leading-snug">{t(c.name)}</p>
-                      <p className="text-[12.5px] text-ink-soft">{c.issuer}</p>
+                      <p className="text-[13px] text-ink-soft">{c.issuer}</p>
                     </li>
                   ))}
                 </ul>
@@ -530,7 +504,7 @@ export default function Site({ lang }: { lang: Lang }) {
                     {certifications.slice(6).map((c, k) => (
                       <li key={k} className="rounded-xl bg-paper px-4 py-3 ring-1 ring-line">
                         <p className="text-[15px] font-medium leading-snug">{t(c.name)}</p>
-                        <p className="text-[12.5px] text-ink-soft">{c.issuer}</p>
+                        <p className="text-[13px] text-ink-soft">{c.issuer}</p>
                       </li>
                     ))}
                   </ul>
@@ -574,7 +548,7 @@ export default function Site({ lang }: { lang: Lang }) {
               <img src="/img/logo-alsumairi.webp" alt="ALSUMAIRI" width={900} height={651} loading="lazy" className="logo-day h-20 w-auto" />
               <img src="/img/logo-alsumairi-night.webp" alt="ALSUMAIRI" width={900} height={651} loading="lazy" className="logo-night h-20 w-auto" />
               <p className="shrink-0 whitespace-nowrap text-sm text-ink-soft">{t(person.name)}{sep}{t(ui.footer)}</p>
-              <p className="text-[11px] text-ink-soft/70 sm:ms-auto" dir="ltr">Photos: {photoCredits}</p>
+              <p className="text-[12px] text-ink-soft/70 sm:ms-auto" dir="ltr">Photos: {photoCredits}</p>
             </footer>
           </div>
         </section>
@@ -594,7 +568,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 href={a.href}
                 {...(a.ext ? { target: "_blank", rel: "noopener" } : {})}
                 {...(a.dl ? { download: true } : {})}
-                className="flex flex-col items-center gap-0.5 py-2 text-[11.5px] font-medium text-ink no-underline active:bg-surface"
+                className="flex flex-col items-center gap-0.5 py-2 text-[12px] font-medium text-ink no-underline active:bg-surface"
               >
                 <span className="text-sky">
                   <Icon name={a.icon} />

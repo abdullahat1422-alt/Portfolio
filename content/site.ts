@@ -35,8 +35,8 @@ export const person = {
     en: "I collaborate with government, private and research organizations on biodiversity surveys, GIS, remote sensing and spatial modeling, bridging environmental compliance with data-driven analysis.",
   },
   profile: {
-    ar: "أخصائي بيئي حاصل على ماجستير العلوم البيئية بتقدير امتياز من جامعة الملك سعود، بخبرة في الاستشارات البيئية وحماية الحياة الفطرية والعمل الجيومكاني المستقل. أعددت وثائق تقييم الأثر البيئي وفق متطلبات المركز الوطني للرقابة على الالتزام البيئي، وقدت مسوحات التنوع الحيوي ونمذجة ملاءمة الموائل في المركز الوطني لتنمية الحياة الفطرية، وشاركت في تأليف بحث محكّم نُشر في مجلة BMC Ecology and Evolution عام 2026.",
-    en: "Environmental specialist with an M.Sc. in Environmental Science with Distinction from King Saud University, with experience across environmental consulting, wildlife conservation and independent geospatial work. I have prepared EIA documents aligned with NCEC requirements, led biodiversity surveys and habitat suitability modeling at the National Center for Wildlife, and co-authored a peer-reviewed article in BMC Ecology and Evolution.",
+    ar: "أخصائي بيئي حاصل على ماجستير العلوم البيئية بتقدير امتياز من جامعة الملك سعود. تدربت على تقييم الأثر البيئي في مكتب استشارات بيئية بالرياض، وعلى المسوحات الميدانية للتنوع الحيوي في المركز الوطني لتنمية الحياة الفطرية عبر برنامج تمهير، وأعمل الآن بشكل مستقل على مشاريع بيئية وجيومكانية. شاركت في تأليف بحث محكّم عن نمذجة توزيع الأنواع نُشر في مجلة BMC Ecology and Evolution عام 2026.",
+    en: "Environmental specialist with an M.Sc. in Environmental Science with Distinction from King Saud University. I trained in environmental impact assessment at a Riyadh consulting office and in biodiversity field surveys at the National Center for Wildlife through the Tamheer program, and now work independently on environmental and geospatial projects. I co-authored a peer-reviewed species distribution modeling study in BMC Ecology and Evolution (2026).",
   },
   stats: [
     { n: "+50", l: { ar: "خريطة منجزة ضمن مختارات من أعمالي", en: "maps produced across selected works" } },
@@ -799,13 +799,13 @@ export const experience: { period: T; role: T; org: T; points: T[] }[] = [
   },
   {
     period: { ar: "سبتمبر 2025 – مارس 2026", en: "Sep 2025 – Mar 2026" },
-    role: { ar: "أخصائي بيئي", en: "Environmental Specialist" },
+    role: { ar: "متدرب، برنامج تمهير", en: "Trainee, Tamheer On-the-Job Training Program" },
     org: { ar: "المركز الوطني لتنمية الحياة الفطرية", en: "National Center for Wildlife (NCW)" },
     points: [
-      { ar: "قيادة مسوحات التنوع الحيوي وتصنيف النظم البيئية في المناطق المحمية.", en: "Led biodiversity surveys and ecosystem classification in protected areas." },
-      { ar: "نماذج ملاءمة موائل بـ MaxEnt وخرائط QGIS، ونُشرت نتائجها في بحث محكّم عام 2026.", en: "Built MaxEnt habitat models and QGIS maps, published as a peer-reviewed article in BMC Ecology and Evolution (2026)." },
-      { ar: "إعداد تقارير التنوع الأحيائي.", en: "Prepared biodiversity reports." },
-      { ar: "العمل على مقترح محمية شمال غرب المدينة المنورة.", en: "Worked on a proposed protected area northwest of Madinah." },
+      { ar: "مسوحات ميدانية للتنوع الحيوي وتقييم الموائل في المناطق المحمية ضمن فريق من ثلاثة أشخاص، مع تنسيق متطوعين من المجتمع المحلي.", en: "Conducted biodiversity field surveys and habitat assessments in protected areas as part of a three-person team, coordinating local community volunteers." },
+      { ar: "بناء نماذج ملاءمة الموائل بـ MaxEnt وخرائط QGIS لنباتات عصارية متوطنة، ونتج عنها بحث محكّم شاركت في تأليفه عام 2026.", en: "Built MaxEnt habitat suitability models and QGIS maps for endemic succulents; the work led to a co-authored, peer-reviewed study in BMC Ecology and Evolution (2026)." },
+      { ar: "المساهمة في مقترح محمية جديدة شمال غرب المدينة المنورة.", en: "Contributed to a proposal for a new protected area northwest of Madinah." },
+      { ar: "تحليل البيانات الميدانية في R، وإعداد التقارير الفنية والعروض، وتقييم المخاطر قبل العمل الميداني.", en: "Analyzed field data in R, reported results in technical reports and presentations, and prepared pre-fieldwork risk assessments." },
     ],
   },
   {
@@ -813,7 +813,8 @@ export const experience: { period: T; role: T; org: T; points: T[] }[] = [
     role: { ar: "متدرب، أخصائي بيئي", en: "Environmental Trainee" },
     org: { ar: "مكتب Environmental Way للاستشارات البيئية", en: "Environmental Way Consulting Office" },
     points: [
-      { ar: "إعداد وثائق تقييم الأثر البيئي وتقارير التقييم الميداني وفق متطلبات المركز الوطني للرقابة على الالتزام البيئي.", en: "Prepared EIA documents and site assessment reports in line with NCEC requirements." },
+      { ar: "المساندة في دراسات تقييم الأثر البيئي لمخططات تطوير الأراضي ومشاريع التعدين والورش، وفق متطلبات المركز الوطني للرقابة على الالتزام البيئي.", en: "Supported environmental impact assessment studies for land-development plans, mining projects and workshops in line with NCEC requirements." },
+      { ar: "زيارات ميدانية للمسح والتوثيق بالصور ورسم خرائط المواقع، وإعداد مسودات تقارير المسح الأولية.", en: "Carried out site visits for field surveys, photo documentation and site mapping, and drafted preliminary survey reports." },
     ],
   },
 ];
